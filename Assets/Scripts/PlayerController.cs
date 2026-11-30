@@ -327,5 +327,7 @@ public class PlayerController : MonoBehaviour
     public void TakeDamage(float damage)
     {
         health -= damage;
+
+        Debug.Log("[test test] Remaining HP: " + health); // test test
     }
 }

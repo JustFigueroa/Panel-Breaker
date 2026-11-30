@@ -175,11 +175,25 @@ public class EnemyAI : MonoBehaviour
         if (playerController != null && playerController.enabled)
         {
             playerController.TakeDamage(attackDamage);
+            StartCoroutine(AttackFlash()); // DELETE THIS AFTER ANIMATION
 
             attackTimer = attackCooldown;
 
-            Debug.Log("Enemy attacked the player!"); //atest test
+            Debug.Log("[test test] Player took " + attackDamage + " damage!"); //atest test
         }
+    }
+
+    // TESTING ENEMY ATTACK VISUALS. TAKE OUT WHEN ANIMATION READY
+    System.Collections.IEnumerator AttackFlash()
+    {
+         Debug.Log("[test test] FLASH STARTED");
+
+         Color originalColor = spriteRenderer.color;
+        spriteRenderer.color = Color.cyan;
+
+        yield return new WaitForSeconds(0.2f);
+
+         spriteRenderer.color = originalColor;
     }
 
     void Move(float speed)
@@ -199,4 +213,7 @@ public class EnemyAI : MonoBehaviour
             rb.linearVelocity.y
         );
     }
+
+
+
 }
