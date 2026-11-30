@@ -26,6 +26,13 @@ public class EnemyControl : MonoBehaviour
 
     }
 
+    // need to know if the enemy is currently experiencing knockback
+    
+    public bool IsKnockedBack()
+    {
+        return knockbackTimer > 0f;
+    }
+
     public void TakeDamage()
     {
         health -= 5f;
