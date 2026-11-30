@@ -1909,6 +1909,7 @@ GameObject:
   - component: {fileID: 708558601}
   - component: {fileID: 708558599}
   - component: {fileID: 708558600}
+  - component: {fileID: 708558602}
   m_Layer: 0
   m_Name: Enemy
   m_TagString: Enemy
@@ -2065,6 +2066,24 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
+--- !u!114 &708558602
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 708558596}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c61ddc06c17e5104e9f1b238cb057d51, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  patrolSpeed: 2
+  patrolDistance: 10
+  wallCheckDistance: 0.8
+  detectionRange: 5
+  chaseSpeed: 3.5
+  attackRange: 1
 --- !u!1 &818019324
 GameObject:
   m_ObjectHideFlags: 0

@@ -322,4 +322,10 @@ public class PlayerController : MonoBehaviour
     {
         return isGrounded;      
     }
+
+    // allow enemy to damage player
+    public void TakeDamage(float damage)
+    {
+        health -= damage;
+    }
 }
