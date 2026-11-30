@@ -41,7 +41,6 @@ public class PlayerController : MonoBehaviour
     //Bools used for verification checks and animation purposes;
     private bool isGrounded, isDashing, isRunning, isSliding, isKnockedback, isDead;  
     private bool canDashHor, canDashVert, wallOnLeft, wallOnRight;
-    private bool isFacingLeft = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Start()
@@ -54,11 +53,9 @@ public class PlayerController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        Debug.Log("Isgrounded" + isGrounded);
         if (HandleHealthCheck()) return;
         if (HandleKnockbackCheck()) return;
         if (HandleDashCheck()) return;
-        
         HandleInput();
         HandleWallSlide();
     }
@@ -87,7 +84,7 @@ public class PlayerController : MonoBehaviour
                 KnockbackDirectionY = 1f;
             else
                 KnockbackDirectionY = -1f;
-            pushBackPlayer(KnockbackDirectionX, KnockbackDirectionY);
+            PushBackPlayer(KnockbackDirectionX, KnockbackDirectionY);
         }
         if (other.gameObject.CompareTag("Wall") && !isGrounded){
             isSliding = true;
@@ -122,13 +119,17 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    private void pushBackPlayer(float directionX, float directionY){
+    public void PushBackPlayer(float directionX, float directionY){
         PlayerAudioManager.instance.PlaySound(PlayerAudioManager.instance.hurtSound);
         PlayerAudioManager.instance.PlaySound(PlayerAudioManager.instance.powSound);
 
-        rb.linearVelocity = new Vector2(KnockbackDirectionX * KnockBackForce, KnockbackDirectionY * KnockBackForce);
+        rb.linearVelocity = new Vector2(directionX * KnockBackForce, directionY * KnockBackForce);
         knockbackTimer = 0.5f;
     }
+    //overload for pushback player. Used whne stomping enemy
+    public void PushBackPlayer(float directionY){
+        rb.linearVelocity = new Vector2(0f, directionY * KnockBackForce);
+        }
     private void StartDash(Vector2 direction){
         if (dashTimer > 0f)
         {
@@ -154,11 +155,9 @@ public class PlayerController : MonoBehaviour
         rb.linearVelocity = new Vector2(moveInput * moveSpeed, rb.linearVelocity.y);
         if (rb.linearVelocity.x < 0 && transform.localScale.x > 0){
             transform.localScale = new Vector3(transform.localScale.x * -1, transform.localScale.y, transform.localScale.z);   
-            isFacingLeft = true;
             }
         else if (rb.linearVelocity.x > 0 && transform.localScale.x < 0){
              transform.localScale = new Vector3(transform.localScale.x * -1, transform.localScale.y, transform.localScale.z);   
-             isFacingLeft = false;
         }
         //Dash Logic
         if (Input.GetKeyDown(KeyCode.A) && canDashHor)

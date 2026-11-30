@@ -56,6 +56,16 @@ public class EnemyControl : MonoBehaviour
                 KnockbackDirectionY = -1f;
             PushBackEnemy(KnockbackDirectionX, KnockbackDirectionY);
         }
+        if (other.CompareTag("Player"))
+        {
+            PlayerController player = other.GetComponent<PlayerController>();
+            if (transform.position.y < other.transform.position.y)
+            {
+                player.PushBackPlayer(Mathf.Sign(player.transform.position.y - transform.position.y));
+                Destroy(gameObject);
+            }
+        }
+
     }
     private bool HandleKnockbackCheck()
     {   

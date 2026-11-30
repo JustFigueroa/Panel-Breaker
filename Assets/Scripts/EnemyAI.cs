@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class EnemyAI : MonoBehaviour
@@ -24,6 +25,8 @@ public class EnemyAI : MonoBehaviour
 
     private float startingX;
     private int direction = 1;
+    public float scatterSpeed = 1f;
+    private bool isScattering = false;
 
     void Start()
     {
@@ -82,6 +85,14 @@ public class EnemyAI : MonoBehaviour
         Patrol();
     }
 
+    void Update()
+    {
+        if (player.transform.position.y > transform.position.y)
+            {
+                scatter();
+            }
+        else isScattering = false;
+    }
     void Patrol()
     {
         // check patrol boundaries
@@ -140,24 +151,29 @@ public class EnemyAI : MonoBehaviour
 
     void ChasePlayer()
     {
-        // determine which side the player is on
-        if (player.position.x > transform.position.x)
+        if (!isScattering)
         {
-            direction = 1;
-        }
-        else
-        {
-            direction = -1;
-        }
+                
+            // determine which side the player is on
+            if (player.position.x > transform.position.x)
+            {
+                direction = 1;
+            }
+            else
+            {
+                direction = -1;
+            }
 
-        // stop if wall blocks the enemy
-        if (IsWallAhead())
-        {
-            StopMoving();
-            return;
-        }
+            // stop if wall blocks the enemy
+            if (IsWallAhead())
+            {
+                StopMoving();
+                return;
+            }
 
-        Move(chaseSpeed);
+            Move(chaseSpeed);
+        }
+        else if (isScattering) return;
     }
 
     void AttackPlayer()
@@ -175,6 +191,7 @@ public class EnemyAI : MonoBehaviour
         if (playerController != null && playerController.enabled)
         {
             playerController.TakeDamage(attackDamage);
+            playerController.PushBackPlayer(playerController.transform.position.x -transform.position.x, playerController.transform.position.y - transform.position.y);
             StartCoroutine(AttackFlash()); // DELETE THIS AFTER ANIMATION
 
             attackTimer = attackCooldown;
@@ -213,7 +230,20 @@ public class EnemyAI : MonoBehaviour
             rb.linearVelocity.y
         );
     }
+    void scatter()
+    {
+    isScattering = true;
+    float directionX = transform.position.x - player.position.x;
 
+    if (Mathf.Abs(directionX) < 0.1f)
+    {
+        directionX = Random.value > 0.5f ? 1f : -1f;
+    }
 
+    directionX = Mathf.Sign(directionX);
+
+        rb.linearVelocity = new Vector2(directionX * scatterSpeed, rb.linearVelocity.y);
+    
+    }
 
 }
