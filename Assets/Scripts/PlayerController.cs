@@ -321,6 +321,10 @@ public class PlayerController : MonoBehaviour
     {
         return isGrounded;      
     }
+    public bool GetIsDashing()
+    {
+        return isDashing;      
+    }
 
     // allow enemy to damage player
     public void TakeDamage(float damage)

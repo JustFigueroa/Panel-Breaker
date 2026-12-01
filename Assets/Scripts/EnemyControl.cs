@@ -59,7 +59,7 @@ public class EnemyControl : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             PlayerController player = other.GetComponent<PlayerController>();
-            if (transform.position.y < other.transform.position.y)
+            if (transform.position.y < other.transform.position.y && !player.GetIsDashing())
             {
                 player.PushBackPlayer(Mathf.Sign(player.transform.position.y - transform.position.y));
                 Destroy(gameObject);

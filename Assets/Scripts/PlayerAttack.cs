@@ -20,7 +20,7 @@ public class PlayerAttack : MonoBehaviour
         meleeAttackHitbox.SetActive(false);
 
         playerAnim.SetBool("isAttacking", false);
-        playerAnim.SetBool("isAerialAttacking", false);
+        playerAnim.SetBool("isArielAttacking", false);
     }
 
     // Update is called once per frame
@@ -34,8 +34,9 @@ public class PlayerAttack : MonoBehaviour
             playerAnim.SetBool("isAttacking", true);
 
         }   
-    else if  (Input.GetKeyDown(KeyCode.Mouse0) && !isAttacking && isArielAttacking && !playerController.GetIsGrounded())
+    else if  (Input.GetKeyDown(KeyCode.Mouse0) && !isArielAttacking && !playerController.GetIsGrounded())
         {
+            Debug.Log(isArielAttacking);
             meleeAttackHitbox.SetActive(true);
             attackTimer = attackDuration;
             isArielAttacking = true;
