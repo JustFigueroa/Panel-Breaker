@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 4440527996325938243}
   - component: {fileID: 8199359361873586101}
   - component: {fileID: 8241785347876339942}
+  - component: {fileID: -2902551775964067633}
   m_Layer: 0
   m_Name: MeleeEnemy
   m_TagString: Enemy
@@ -170,6 +171,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b8bd31caa478d406a92553e0e295a317, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  touchDamage: 20
+  enableContactDamage: 0
   knockbackTimer: 1
   KnockBackForce: 5
 --- !u!114 &4440527996325938243
@@ -331,6 +334,24 @@ MonoBehaviour:
   patrolSoundMaxDelay: 2
   chaseSoundMinDelay: 3
   chaseSoundMaxDelay: 6
+--- !u!114 &-2902551775964067633
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1596051035909580723}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92579c971a37c2941aace251cc2500d4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  deathEffect: {fileID: 0}
+  deathSound: {fileID: 0}
+  soundVolume: 1
+  effectLifetime: 2
+  disableCollidersBeforeDestroy: 1
+  hideRenderersBeforeDestroy: 1
 --- !u!1 &8855278020618623780
 GameObject:
   m_ObjectHideFlags: 0

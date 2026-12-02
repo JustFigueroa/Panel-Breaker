@@ -1,94 +1,224 @@
-using UnityEditor;
 using UnityEngine;
 
+// Handles enemy health, knockback, contact damage, audio and death.
+// EnemyAI handles patrol, chase and scatter behavior.
+// PlayerController handles attacks and ground pounds.
 public class EnemyControl : MonoBehaviour
 {
     private Rigidbody2D rb;
-    private float health = 20f;
-    //START KNOCKBACK VARIABLES//
-    private float KnockbackDirectionX; // Direction player is pushed when hit by hazard / enemy X
-    private float KnockbackDirectionY; // Direction player is pushed when hit by hazard / enemy Y
-    public float knockbackTimer = 1f; //Time player is knocked back and cant move after being hit by hazard / enemy
-    public float KnockBackForce = 5f; //Force applied when hit by hazard / enemy
-    private bool isKnockedback;
-    //END KNOCKBACKVARIABLES//
     private EnemyAudio enemyAudio;
 
+    // HEALTH VARIABLES
+    private float health = 20f;
+    private bool isDead;
+
+    // CONTACT DAMAGE VARIABLES
+    [Header("Contact Damage")]
+    public float touchDamage = 20f;
+    public bool enableContactDamage = false;
+
+    // KNOCKBACK VARIABLES
+    [Header("Knockback")]
+    public float knockbackTimer = 1f;
+    public float KnockBackForce = 5f;
+
+    private bool isKnockedback;
+    private float knockbackDirectionX;
+    private float knockbackDirectionY;
 
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private void Start()
     {
-        enemyAudio = GetComponent<EnemyAudio>();
         rb = GetComponent<Rigidbody2D>();
+        enemyAudio = GetComponent<EnemyAudio>();
     }
 
-    // Update is called once per frame
-    void Update()
+
+    private void Update()
     {
-        if (HandleKnockbackCheck()) return;
-
+        if (HandleKnockbackCheck())
+        {
+            return;
+        }
     }
 
-    // need to know if the enemy is currently experiencing knockback
-    
+
     public bool IsKnockedBack()
     {
         return knockbackTimer > 0f;
     }
 
+
     public void TakeDamage()
     {
-        enemyAudio.PlayKnockbackSound();
+        if (isDead)
+        {
+            return;
+        }
+
+        if (enemyAudio != null)
+        {
+            enemyAudio.PlayHitSound();
+        }
+
         health -= 5f;
-        if (health <= 0)
-            {
-            enemyAudio.PlayDeathSound();
-            Destroy(gameObject);        
-            }
+
+        if (health <= 0f)
+        {
+            Die();
+        }
     }
 
-    void OnTriggerEnter2D(Collider2D other)
+
+    public void Die()
     {
-        if (other.CompareTag("PlayerHitbox"))
+        if (isDead)
         {
-            if (transform.position.x > other.transform.position.x)
-                KnockbackDirectionX = 1f;
-            else
-                KnockbackDirectionX = -1f;
-            if (transform.position.y > other.transform.position.y)
-                KnockbackDirectionY = 1f;
-            else
-                KnockbackDirectionY = -1f;
-            PushBackEnemy(KnockbackDirectionX, KnockbackDirectionY);
-            enemyAudio.PlayKnockbackSound();
+            return;
         }
 
-        if (other.CompareTag("PlayerEnv"))
+        isDead = true;
+
+        if (enemyAudio != null)
         {
-            PlayerController player = other.GetComponentInParent<PlayerController>();
-            if (transform.position.y < other.transform.position.y && !player.GetIsDashing())
-            {
-                enemyAudio.PlayDeathSound();
-                Debug.Log("PLayedDeathSound"); // test test
-                player.PushBackPlayer(Mathf.Sign(player.transform.position.y - transform.position.y));
-                Destroy(gameObject);
-            }
+            enemyAudio.PlayDeathSound();
         }
 
+        if (ComicPageLevelManager.Instance != null)
+        {
+            ComicPageLevelManager.Instance.EnemyKilled();
+        }
+
+        foreach (Collider2D enemyCollider in GetComponentsInChildren<Collider2D>(true))
+        {
+            enemyCollider.enabled = false;
+        }
+
+        EnemyDeathEffect deathEffect = GetComponent<EnemyDeathEffect>();
+
+        if (deathEffect != null)
+        {
+            deathEffect.PlayDeathEffectAndDestroy();
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
     }
-    private bool HandleKnockbackCheck()
-    {   
-        if (knockbackTimer > 0f){
-                knockbackTimer -= Time.deltaTime;
-                isKnockedback = true;
+
+
+    private void OnTriggerEnter2D(Collider2D otherCollider)
+    {
+        if (isDead)
+        {
+            return;
         }
-        else isKnockedback = false;
+
+        if (otherCollider.CompareTag("PlayerHitbox"))
+        {
+            knockbackDirectionX = transform.position.x > otherCollider.transform.position.x ? 1f : -1f;
+            knockbackDirectionY = transform.position.y > otherCollider.transform.position.y ? 1f : -1f;
+
+            PushBackEnemy(knockbackDirectionX, knockbackDirectionY);
+
+            if (enemyAudio != null)
+            {
+                enemyAudio.PlayKnockbackSound();
+            }
+
+            return;
+        }
+
+        bool isPlayerEnv = otherCollider.CompareTag("PlayerEnv");
+        bool isPlayer = otherCollider.CompareTag("Player");
+
+        if (!isPlayerEnv && !isPlayer)
+        {
+            return;
+        }
+
+        PlayerController player = otherCollider.GetComponentInParent<PlayerController>();
+
+        if (player == null || player.IsDead)
+        {
+            return;
+        }
+
+        if (player.IsDashAttacking || player.IsGroundPounding)
+        {
+            Die();
+            return;
+        }
+
+        if (isPlayerEnv && transform.position.y < otherCollider.transform.position.y && !player.GetIsDashing())
+        {
+            player.PushBackPlayer(Mathf.Sign(player.transform.position.y - transform.position.y));
+            Die();
+            return;
+        }
+
+        if (!enableContactDamage || player.knockbackTimer > 0f)
+        {
+            return;
+        }
+
+        float playerKnockbackDirectionX = player.transform.position.x > transform.position.x ? 1f : -1f;
+        float playerKnockbackDirectionY = player.transform.position.y > transform.position.y ? 1f : -1f;
+
+        player.TakeDamage(touchDamage);
+
+        if (!player.IsDead)
+        {
+            player.PushBackPlayer(playerKnockbackDirectionX, playerKnockbackDirectionY);
+        }
+    }
+
+
+    private void OnTriggerStay2D(Collider2D otherCollider)
+    {
+        if (isDead)
+        {
+            return;
+        }
+
+        if (!otherCollider.CompareTag("PlayerEnv") && !otherCollider.CompareTag("Player"))
+        {
+            return;
+        }
+
+        PlayerController player = otherCollider.GetComponentInParent<PlayerController>();
+
+        if (player != null && !player.IsDead && player.IsDashAttacking)
+        {
+            Die();
+        }
+    }
+
+
+    private bool HandleKnockbackCheck()
+    {
+        if (knockbackTimer > 0f)
+        {
+            knockbackTimer -= Time.deltaTime;
+            isKnockedback = true;
+        }
+        else
+        {
+            isKnockedback = false;
+        }
+
         return isKnockedback;
     }
-        private void PushBackEnemy(float directionX, float directionY){
-        rb.linearVelocity = new Vector2(KnockbackDirectionX * KnockBackForce, KnockbackDirectionY * KnockBackForce);
+
+
+    private void PushBackEnemy(float directionX, float directionY)
+    {
+        if (rb == null)
+        {
+            return;
+        }
+
+        rb.linearVelocity = new Vector2(directionX * KnockBackForce, directionY * KnockBackForce);
         knockbackTimer = 0.5f;
     }
-
 }

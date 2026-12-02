@@ -119,6 +119,63 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1001 &66856823
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2111820370265679975, guid: 4804dd6a9bea24cb8958ba9ffa9114f4, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1.9727335
+      objectReference: {fileID: 0}
+    - target: {fileID: 2111820370265679975, guid: 4804dd6a9bea24cb8958ba9ffa9114f4, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2.315362
+      objectReference: {fileID: 0}
+    - target: {fileID: 2111820370265679975, guid: 4804dd6a9bea24cb8958ba9ffa9114f4, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2111820370265679975, guid: 4804dd6a9bea24cb8958ba9ffa9114f4, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2111820370265679975, guid: 4804dd6a9bea24cb8958ba9ffa9114f4, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2111820370265679975, guid: 4804dd6a9bea24cb8958ba9ffa9114f4, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2111820370265679975, guid: 4804dd6a9bea24cb8958ba9ffa9114f4, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2111820370265679975, guid: 4804dd6a9bea24cb8958ba9ffa9114f4, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2111820370265679975, guid: 4804dd6a9bea24cb8958ba9ffa9114f4, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2111820370265679975, guid: 4804dd6a9bea24cb8958ba9ffa9114f4, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5480359186825474273, guid: 4804dd6a9bea24cb8958ba9ffa9114f4, type: 3}
+      propertyPath: m_Name
+      value: EndObjecive
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 4804dd6a9bea24cb8958ba9ffa9114f4, type: 3}
 --- !u!1 &90679842
 GameObject:
   m_ObjectHideFlags: 0
@@ -1099,7 +1156,7 @@ Transform:
   m_GameObject: {fileID: 434765531}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 25.908699, y: 20.040499, z: 0}
+  m_LocalPosition: {x: 25.908699, y: 20.040499, z: 1}
   m_LocalScale: {x: 0.9496094, y: 0.7867409, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1757,7 +1814,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 1
-  m_Volume: 0.696
+  m_Volume: 0.413
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -2687,7 +2744,7 @@ Transform:
   m_GameObject: {fileID: 782743483}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 13.98, y: 20.13, z: 0}
+  m_LocalPosition: {x: 13.98, y: 20.13, z: 1}
   m_LocalScale: {x: 0.9492096, y: 0.7972001, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -5494,7 +5551,6 @@ MonoBehaviour:
   meleeAttackHitbox: {fileID: 1664873245}
   attackDuration: 0.2
   arielAttackDuration: 2
-  attackBufferTime: 0.12
 --- !u!95 &1422543600
 Animator:
   serializedVersion: 7
@@ -5759,16 +5815,37 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   playerSoundEffectAudio: {fileID: 1501676558}
-  runSound: {fileID: 0}
-  jumpGruntSound: {fileID: 0}
-  jumpSound: {fileID: 0}
-  dashGruntSound: {fileID: 0}
-  dashSound: {fileID: 0}
-  hurtSound: {fileID: 0}
+  runSound1: {fileID: 0}
+  runSound2: {fileID: 0}
+  runVolume: 1
+  jumpGruntSound1: {fileID: 0}
+  jumpGruntSound2: {fileID: 0}
+  jumpGruntVolume: 1
+  jumpSound1: {fileID: 0}
+  jumpSound2: {fileID: 0}
+  jumpVolume: 1
+  dashGruntSound1: {fileID: 0}
+  dashGruntSound2: {fileID: 0}
+  dashGruntVolume: 1
+  dashSound1: {fileID: 0}
+  dashSound2: {fileID: 0}
+  dashVolume: 1
+  hurtSound1: {fileID: 0}
+  hurtSound2: {fileID: 0}
+  hurtVolume: 1
   deathSound: {fileID: 0}
-  enemyHurtSound: {fileID: 0}
-  enemyDeathSound: {fileID: 0}
-  powSound: {fileID: 0}
+  deathVolume: 1
+  loseSound: {fileID: 0}
+  loseVolume: 1
+  enemyHurtSound1: {fileID: 0}
+  enemyHurtSound2: {fileID: 0}
+  enemyHurtVolume: 1
+  enemyDeathSound1: {fileID: 0}
+  enemyDeathSound2: {fileID: 0}
+  enemyDeathVolume: 1
+  powSound1: {fileID: 0}
+  powSound2: {fileID: 0}
+  powVolume: 1
 --- !u!82 &1501676558
 AudioSource:
   m_ObjectHideFlags: 0
@@ -6965,7 +7042,7 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0.4}
+  m_Offset: {x: 0, y: 0}
   m_Size: {x: 4, y: 14.38}
   m_Direction: 0
 --- !u!1 &1664873245
@@ -8229,3 +8306,4 @@ SceneRoots:
   - {fileID: 782743485}
   - {fileID: 434765533}
   - {fileID: 1067934910}
+  - {fileID: 66856823}
