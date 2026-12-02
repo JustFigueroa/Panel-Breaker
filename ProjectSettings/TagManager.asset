@@ -20,8 +20,8 @@ TagManager:
   - Water
   - UI
   - 
-  - Back
-  - Front
+  - 
+  - 
   - 
   - 
   - 
@@ -48,6 +48,18 @@ TagManager:
   m_SortingLayers:
   - name: Default
     uniqueID: 0
+    locked: 0
+  - name: BackGround
+    uniqueID: 909811785
+    locked: 0
+  - name: Paper
+    uniqueID: 3774989139
+    locked: 0
+  - name: Sprites
+    uniqueID: 1508129133
+    locked: 0
+  - name: Art
+    uniqueID: 2734565733
     locked: 0
   m_RenderingLayers:
   - Default
