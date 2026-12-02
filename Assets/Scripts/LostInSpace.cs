@@ -35,7 +35,7 @@ public class LostInSpace : MonoBehaviour
             cam.transform.position = Vector3.Lerp(startPosition, endPosition, progress);
             cam.orthographicSize = Mathf.Lerp(startZoom, 3f, progress);
             if(progress >= .90f)
-            SceneManager.LoadScene("Level Lost In Space");
+            SceneManager.LoadScene("Level 1");
     }
     
     void OnMouseEnter()

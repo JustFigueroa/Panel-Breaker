@@ -447,6 +447,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 90679843}
     m_Modifications:
+    - target: {fileID: -2902551775964067633, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
+      propertyPath: deathEffect
+      value: 
+      objectReference: {fileID: 6539930175212420699, guid: efd27122116250a4598d584d591895ff, type: 3}
     - target: {fileID: 1596051035909580723, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
       propertyPath: m_Name
       value: Alien_11
@@ -491,6 +495,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8241785347876339942, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
+      propertyPath: deathVolume
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8241785347876339942, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
+      propertyPath: attackVolume
+      value: 0.5
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -509,6 +521,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 90679843}
     m_Modifications:
+    - target: {fileID: -2902551775964067633, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
+      propertyPath: deathEffect
+      value: 
+      objectReference: {fileID: 6539930175212420699, guid: efd27122116250a4598d584d591895ff, type: 3}
     - target: {fileID: 1596051035909580723, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
       propertyPath: m_Name
       value: Alien_3
@@ -553,6 +569,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8241785347876339942, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
+      propertyPath: deathVolume
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8241785347876339942, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
+      propertyPath: attackVolume
+      value: 0.5
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -571,6 +595,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 90679843}
     m_Modifications:
+    - target: {fileID: -2902551775964067633, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
+      propertyPath: deathEffect
+      value: 
+      objectReference: {fileID: 6539930175212420699, guid: efd27122116250a4598d584d591895ff, type: 3}
     - target: {fileID: 1596051035909580723, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
       propertyPath: m_Name
       value: Alien_4
@@ -614,6 +642,14 @@ PrefabInstance:
     - target: {fileID: 3341381113282507688, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8241785347876339942, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
+      propertyPath: deathVolume
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8241785347876339942, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
+      propertyPath: attackVolume
+      value: 0.5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -769,6 +805,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 90679843}
     m_Modifications:
+    - target: {fileID: -2902551775964067633, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
+      propertyPath: deathEffect
+      value: 
+      objectReference: {fileID: 6539930175212420699, guid: efd27122116250a4598d584d591895ff, type: 3}
     - target: {fileID: 1596051035909580723, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
       propertyPath: m_Name
       value: Alien_12
@@ -812,6 +852,14 @@ PrefabInstance:
     - target: {fileID: 3341381113282507688, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8241785347876339942, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
+      propertyPath: deathVolume
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8241785347876339942, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
+      propertyPath: attackVolume
+      value: 0.5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2098,6 +2146,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 90679843}
     m_Modifications:
+    - target: {fileID: -2902551775964067633, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
+      propertyPath: deathEffect
+      value: 
+      objectReference: {fileID: 6539930175212420699, guid: efd27122116250a4598d584d591895ff, type: 3}
     - target: {fileID: 1596051035909580723, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
       propertyPath: m_Name
       value: Alien_5
@@ -2141,6 +2193,14 @@ PrefabInstance:
     - target: {fileID: 3341381113282507688, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8241785347876339942, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
+      propertyPath: deathVolume
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8241785347876339942, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
+      propertyPath: attackVolume
+      value: 0.5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3434,7 +3494,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 1
-  m_Volume: 0.413
+  m_Volume: 0.307
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -3556,6 +3616,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 90679843}
     m_Modifications:
+    - target: {fileID: -2902551775964067633, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
+      propertyPath: deathEffect
+      value: 
+      objectReference: {fileID: 6539930175212420699, guid: efd27122116250a4598d584d591895ff, type: 3}
     - target: {fileID: 1596051035909580723, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
       propertyPath: m_Name
       value: Alien_10
@@ -3599,6 +3663,14 @@ PrefabInstance:
     - target: {fileID: 3341381113282507688, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8241785347876339942, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
+      propertyPath: deathVolume
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8241785347876339942, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
+      propertyPath: attackVolume
+      value: 0.5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3702,6 +3774,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 90679843}
     m_Modifications:
+    - target: {fileID: -2902551775964067633, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
+      propertyPath: deathEffect
+      value: 
+      objectReference: {fileID: 6539930175212420699, guid: efd27122116250a4598d584d591895ff, type: 3}
     - target: {fileID: 1596051035909580723, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
       propertyPath: m_Name
       value: Alien_2
@@ -3745,6 +3821,14 @@ PrefabInstance:
     - target: {fileID: 3341381113282507688, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8241785347876339942, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
+      propertyPath: deathVolume
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8241785347876339942, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
+      propertyPath: attackVolume
+      value: 0.5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3885,6 +3969,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 90679843}
     m_Modifications:
+    - target: {fileID: -2902551775964067633, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
+      propertyPath: deathEffect
+      value: 
+      objectReference: {fileID: 6539930175212420699, guid: efd27122116250a4598d584d591895ff, type: 3}
     - target: {fileID: 1596051035909580723, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
       propertyPath: m_Name
       value: Alien_8
@@ -3928,6 +4016,14 @@ PrefabInstance:
     - target: {fileID: 3341381113282507688, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8241785347876339942, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
+      propertyPath: deathVolume
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8241785347876339942, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
+      propertyPath: attackVolume
+      value: 0.5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4590,6 +4686,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 90679843}
     m_Modifications:
+    - target: {fileID: -2902551775964067633, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
+      propertyPath: deathEffect
+      value: 
+      objectReference: {fileID: 6539930175212420699, guid: efd27122116250a4598d584d591895ff, type: 3}
     - target: {fileID: 1596051035909580723, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
       propertyPath: m_Name
       value: Alien_1
@@ -4633,6 +4733,14 @@ PrefabInstance:
     - target: {fileID: 3341381113282507688, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8241785347876339942, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
+      propertyPath: deathVolume
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8241785347876339942, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
+      propertyPath: attackVolume
+      value: 0.5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4861,7 +4969,7 @@ Transform:
   m_GameObject: {fileID: 849297358}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.3, y: 15.9, z: 2}
+  m_LocalPosition: {x: -2.3, y: 15.9, z: 1}
   m_LocalScale: {x: 1.5481033, y: 4.455671, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -5184,6 +5292,10 @@ PrefabInstance:
     - target: {fileID: 1596051035909580723, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
       propertyPath: m_Name
       value: MeleeEnemy (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1596051035909580723, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3341381113282507688, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
       propertyPath: m_LocalPosition.x
@@ -5798,6 +5910,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 90679843}
     m_Modifications:
+    - target: {fileID: -2902551775964067633, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
+      propertyPath: deathEffect
+      value: 
+      objectReference: {fileID: 6539930175212420699, guid: efd27122116250a4598d584d591895ff, type: 3}
     - target: {fileID: 1596051035909580723, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
       propertyPath: m_Name
       value: Alien_9
@@ -5842,6 +5958,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8241785347876339942, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
+      propertyPath: deathVolume
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8241785347876339942, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
+      propertyPath: attackVolume
+      value: 0.5
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5860,6 +5984,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 90679843}
     m_Modifications:
+    - target: {fileID: -2902551775964067633, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
+      propertyPath: deathEffect
+      value: 
+      objectReference: {fileID: 6539930175212420699, guid: efd27122116250a4598d584d591895ff, type: 3}
     - target: {fileID: 1596051035909580723, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
       propertyPath: m_Name
       value: Alien_13
@@ -5903,6 +6031,14 @@ PrefabInstance:
     - target: {fileID: 3341381113282507688, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8241785347876339942, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
+      propertyPath: deathVolume
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8241785347876339942, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
+      propertyPath: attackVolume
+      value: 0.5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -6070,7 +6206,7 @@ Transform:
   m_GameObject: {fileID: 1057187040}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 15.6998, y: 16.7385, z: 0}
+  m_LocalPosition: {x: 15.6998, y: 16.7385, z: 1}
   m_LocalScale: {x: 0.9561, y: 1.315, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -8503,6 +8639,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 90679843}
     m_Modifications:
+    - target: {fileID: -2902551775964067633, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
+      propertyPath: deathEffect
+      value: 
+      objectReference: {fileID: 6539930175212420699, guid: efd27122116250a4598d584d591895ff, type: 3}
     - target: {fileID: 1596051035909580723, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
       propertyPath: m_Name
       value: Alien_6
@@ -8546,6 +8686,14 @@ PrefabInstance:
     - target: {fileID: 3341381113282507688, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8241785347876339942, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
+      propertyPath: deathVolume
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8241785347876339942, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
+      propertyPath: attackVolume
+      value: 0.5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -9297,6 +9445,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 90679843}
     m_Modifications:
+    - target: {fileID: -2902551775964067633, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
+      propertyPath: deathEffect
+      value: 
+      objectReference: {fileID: 6539930175212420699, guid: efd27122116250a4598d584d591895ff, type: 3}
     - target: {fileID: 1596051035909580723, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
       propertyPath: m_Name
       value: Alien_7
@@ -9341,6 +9493,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8241785347876339942, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
+      propertyPath: deathVolume
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8241785347876339942, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
+      propertyPath: attackVolume
+      value: 0.5
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -9359,6 +9519,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 90679843}
     m_Modifications:
+    - target: {fileID: -2902551775964067633, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
+      propertyPath: deathEffect
+      value: 
+      objectReference: {fileID: 6539930175212420699, guid: efd27122116250a4598d584d591895ff, type: 3}
     - target: {fileID: 1596051035909580723, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
       propertyPath: m_Name
       value: Alien_17
@@ -9402,6 +9566,14 @@ PrefabInstance:
     - target: {fileID: 3341381113282507688, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8241785347876339942, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
+      propertyPath: deathVolume
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8241785347876339942, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
+      propertyPath: attackVolume
+      value: 0.5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -9848,6 +10020,10 @@ PrefabInstance:
     - target: {fileID: 1596051035909580723, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
       propertyPath: m_Name
       value: MeleeEnemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 1596051035909580723, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3341381113282507688, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
       propertyPath: m_LocalPosition.x
@@ -10345,6 +10521,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 90679843}
     m_Modifications:
+    - target: {fileID: -2902551775964067633, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
+      propertyPath: deathEffect
+      value: 
+      objectReference: {fileID: 6539930175212420699, guid: efd27122116250a4598d584d591895ff, type: 3}
     - target: {fileID: 1596051035909580723, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
       propertyPath: m_Name
       value: Alien_15
@@ -10388,6 +10568,14 @@ PrefabInstance:
     - target: {fileID: 3341381113282507688, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8241785347876339942, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
+      propertyPath: deathVolume
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8241785347876339942, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
+      propertyPath: attackVolume
+      value: 0.5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -10881,7 +11069,7 @@ Transform:
   m_GameObject: {fileID: 1866714021}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 31.424702, y: 16.933102, z: 2}
+  m_LocalPosition: {x: 31.424702, y: 16.933102, z: 1}
   m_LocalScale: {x: 1.3729478, y: 4.5943565, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -10895,6 +11083,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 90679843}
     m_Modifications:
+    - target: {fileID: -2902551775964067633, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
+      propertyPath: deathEffect
+      value: 
+      objectReference: {fileID: 6539930175212420699, guid: efd27122116250a4598d584d591895ff, type: 3}
     - target: {fileID: 1596051035909580723, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
       propertyPath: m_Name
       value: Alien_14
@@ -10938,6 +11130,14 @@ PrefabInstance:
     - target: {fileID: 3341381113282507688, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8241785347876339942, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
+      propertyPath: deathVolume
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8241785347876339942, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
+      propertyPath: attackVolume
+      value: 0.5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -11400,6 +11600,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 90679843}
     m_Modifications:
+    - target: {fileID: -2902551775964067633, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
+      propertyPath: deathEffect
+      value: 
+      objectReference: {fileID: 6539930175212420699, guid: efd27122116250a4598d584d591895ff, type: 3}
     - target: {fileID: 1596051035909580723, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
       propertyPath: m_Name
       value: Alien_16
@@ -11443,6 +11647,14 @@ PrefabInstance:
     - target: {fileID: 3341381113282507688, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8241785347876339942, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
+      propertyPath: deathVolume
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8241785347876339942, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
+      propertyPath: attackVolume
+      value: 0.5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
