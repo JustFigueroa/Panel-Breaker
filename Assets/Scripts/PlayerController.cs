@@ -39,6 +39,13 @@ public class PlayerController : MonoBehaviour
     private Vector2 dashDirection; //Direction player dashes in
     private bool canDashHor = true, canDashVert = true;
     private float normalGravity;
+    public float doubleTapTime = .25f; //Time window for double tap input to trigger dash
+    private float dashTimer; //Timer for dash duration. when > 0 player is dashing and cant move
+    private float lastLeftPress = -1f; //Time of last left key press
+    private float lastRightPress = -1f; //Time of last right key press
+    private float lastUpPress = -1f; //Time of last up key press
+    private float lastDownPress = -1f; //Time of last down key press
+    private Vector2 dashDirection; //Direction player dashes in, set by double tap input
     //END DASH VARIABLES//
 
     [Header("Ground Pound")]
@@ -76,6 +83,8 @@ public class PlayerController : MonoBehaviour
     // Track overlapping sensors so leaving one tile does not cancel another contact.
     private readonly HashSet<Collider2D> grounds = new HashSet<Collider2D>();
     private readonly HashSet<Collider2D> walls = new HashSet<Collider2D>();
+    private bool isGrounded, isDashing, isRunning, isSliding, isKnockedback, isDead, canGroundSmash;  
+    private bool canDashHor, canDashVert, wallOnLeft, wallOnRight;
 
     // Keep these available for the HUD, enemies and level manager.
     // GameHUD reads this value; other scripts deal damage through TakeDamage.
@@ -321,6 +330,17 @@ public class PlayerController : MonoBehaviour
             if (!isDead) PushBackPlayer(transform.position.x > other.transform.position.x ? 1f : -1f,
                                        transform.position.y > other.transform.position.y ? 1f : -1f);
         }
+        if (other.gameObject.CompareTag("BreakableFloor")){
+            if (canGroundSmash)
+            {
+                Destroy(other.gameObject);
+            }
+        }
+        else if (other.gameObject.CompareTag("BreakableWall")){
+            if (isDashing){
+                Destroy(other.gameObject);
+            }
+        }
     }
 
     // Remove only the collider we stopped touching, not all contacts.
@@ -411,9 +431,118 @@ public class PlayerController : MonoBehaviour
     //overload for pushback player. Used whne stomping enemy
     public void PushBackPlayer(float directionY)
     {
-        if (isDead) return;
-        EndDash();
-        rb.linearVelocity = new Vector2(0f, directionY * KnockBackForce);
+        //Horizontal Movement
+        moveInput = Input.GetAxisRaw("Horizontal");
+        rb.linearVelocity = new Vector2(moveInput * moveSpeed, rb.linearVelocity.y);
+        if (rb.linearVelocity.x < 0 && transform.localScale.x > 0){
+            transform.localScale = new Vector3(transform.localScale.x * -1, transform.localScale.y, transform.localScale.z);   
+            }
+        else if (rb.linearVelocity.x > 0 && transform.localScale.x < 0){
+             transform.localScale = new Vector3(transform.localScale.x * -1, transform.localScale.y, transform.localScale.z);   
+        }
+        //Dash Logic
+        if (Input.GetKeyDown(KeyCode.A) && canDashHor)
+        {
+            
+            if (Time.time - lastLeftPress <= doubleTapTime)
+            {
+                StartDash(Vector2.left);
+                lastLeftPress = -1f;
+                if (!isGrounded)
+                canDashHor = false;
+            }
+            else
+            {
+                lastLeftPress = Time.time;
+            }
+        }
+
+        if (Input.GetKeyDown(KeyCode.D) && canDashHor){
+
+
+            if (Time.time - lastRightPress <= doubleTapTime)
+            {
+                StartDash(Vector2.right);
+                lastRightPress = -1f;
+                if (!isGrounded)
+                canDashHor = false;
+
+            }
+            else
+            {
+                lastRightPress = Time.time;
+            }
+        }
+
+        if (Input.GetKeyDown(KeyCode.W) && canDashVert)
+        {
+            if(Time.time - lastUpPress <= doubleTapTime)
+            {
+                StartDash(Vector2.up);
+                lastUpPress = -1f;
+                canDashVert = false;
+            }
+            else
+            {
+                lastUpPress = Time.time;
+            }
+        }
+        if (Input.GetKeyDown(KeyCode.S))
+        {
+            if(Time.time - lastDownPress <= doubleTapTime)
+            {
+                StartDash(Vector2.down);
+                canGroundSmash = true;
+                lastDownPress = -1f;
+            }
+            else
+            {
+                lastDownPress = Time.time;
+                canGroundSmash = false;
+            }
+        }
+        
+        //Jump Logic
+        if (Input.GetKeyDown(KeyCode.Space) && isGrounded)
+        {
+            PlayerAudioManager.instance.PlaySound(PlayerAudioManager.instance.jumpGruntSound);
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
+            thisJump--;
+            
+        }
+
+        //Double Jump Feature, maybe pickup item can increase this value 
+        else if (Input.GetKeyDown(KeyCode.Space) && !isGrounded && thisJump > 0)
+        {
+            PlayerAudioManager.instance.PlaySound(PlayerAudioManager.instance.jumpGruntSound);
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
+            thisJump--;
+        }
+
+        //Run logic for sound and anim
+        if (Mathf.Abs(rb.linearVelocity.x) > 0.01f && isGrounded)
+        {
+            isRunning = true;
+            anim.SetBool("isRunning", true);
+        }
+        else 
+        {
+            isRunning = false;
+            anim.SetBool("isRunning", false);
+        }
+
+        if (isRunning)
+        {
+            footstepTimer -= Time.deltaTime;
+            if (footstepTimer <= 0f)
+            {
+                PlayerAudioManager.instance.PlaySound(PlayerAudioManager.instance.runSound);
+                footstepTimer = footstepInterval;
+            }
+        }
+        else footstepTimer = 0f;
+
+
     }
 
     // Temporarily block movement while knockback is active.
