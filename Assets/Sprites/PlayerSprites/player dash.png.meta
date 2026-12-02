@@ -222,7 +222,11 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      player dash_0: -718334388407817060
+      player dash_1: 3949874965673019294
+      player dash_2: -2121084621526220972
+      player dash_3: -4000924430761511796
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
