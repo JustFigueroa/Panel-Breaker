@@ -22,6 +22,7 @@ public class PlayerController : MonoBehaviour
     private float lastLeftPress = -1f; //Time of last left key press
     private float lastRightPress = -1f; //Time of last right key press
     private float lastUpPress = -1f; //Time of last up key press
+    private float lastDownPress = -1f; //Time of last down key press
     private Vector2 dashDirection; //Direction player dashes in, set by double tap input
     //END DASH VARIABLES//
     //START KNOCKBACK VARIABLES//
@@ -39,7 +40,7 @@ public class PlayerController : MonoBehaviour
     //END JUMP VARIABLES//
 
     //Bools used for verification checks and animation purposes;
-    private bool isGrounded, isDashing, isRunning, isSliding, isKnockedback, isDead;  
+    private bool isGrounded, isDashing, isRunning, isSliding, isKnockedback, isDead, canGroundSmash;  
     private bool canDashHor, canDashVert, wallOnLeft, wallOnRight;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -100,6 +101,17 @@ public class PlayerController : MonoBehaviour
             {
 
                 wallOnRight = true;
+            }
+        }
+        if (other.gameObject.CompareTag("BreakableFloor")){
+            if (canGroundSmash)
+            {
+                Destroy(other.gameObject);
+            }
+        }
+        else if (other.gameObject.CompareTag("BreakableWall")){
+            if (isDashing){
+                Destroy(other.gameObject);
             }
         }
     }
@@ -204,6 +216,20 @@ public class PlayerController : MonoBehaviour
             else
             {
                 lastUpPress = Time.time;
+            }
+        }
+        if (Input.GetKeyDown(KeyCode.S))
+        {
+            if(Time.time - lastDownPress <= doubleTapTime)
+            {
+                StartDash(Vector2.down);
+                canGroundSmash = true;
+                lastDownPress = -1f;
+            }
+            else
+            {
+                lastDownPress = Time.time;
+                canGroundSmash = false;
             }
         }
         

@@ -193,7 +193,7 @@ MonoBehaviour:
   attackDamage: 10
   attackCooldown: 1.5
   scatterSpeed: 3
-  scatterHeight: 5
+  scatterHeight: 1
   maxScatterHeight: 10
 --- !u!82 &8199359361873586101
 AudioSource:
