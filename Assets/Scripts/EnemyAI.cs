@@ -1,4 +1,3 @@
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class EnemyAI : MonoBehaviour
@@ -200,10 +199,8 @@ public class EnemyAI : MonoBehaviour
             playerController.TakeDamage(attackDamage);
             playerController.PushBackPlayer(playerController.transform.position.x -transform.position.x, playerController.transform.position.y - transform.position.y);
             StartCoroutine(AttackFlash()); // DELETE THIS AFTER ANIMATION
-            enemyAudio.PlayAttackSound();
-
             attackTimer = attackCooldown;
-
+            enemyAudio.PlayAttackSound();
             Debug.Log("[test test] Player took " + attackDamage + " damage!"); //atest test
         }
     }

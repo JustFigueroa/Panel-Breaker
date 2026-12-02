@@ -39,11 +39,13 @@ public class EnemyControl : MonoBehaviour
 
     public void TakeDamage()
     {
+        enemyAudio.PlayKnockbackSound();
         health -= 5f;
         if (health <= 0)
             {
-        enemyAudio.PlayDeathSound();
-        Destroy(gameObject);        }
+            enemyAudio.PlayDeathSound();
+            Destroy(gameObject);        
+            }
     }
 
     void OnTriggerEnter2D(Collider2D other)
@@ -67,6 +69,8 @@ public class EnemyControl : MonoBehaviour
             PlayerController player = other.GetComponentInParent<PlayerController>();
             if (transform.position.y < other.transform.position.y && !player.GetIsDashing())
             {
+                enemyAudio.PlayDeathSound();
+                Debug.Log("PLayedDeathSound"); // test test
                 player.PushBackPlayer(Mathf.Sign(player.transform.position.y - transform.position.y));
                 Destroy(gameObject);
             }

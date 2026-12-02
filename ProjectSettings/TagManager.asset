@@ -12,6 +12,7 @@ TagManager:
   - BreakableFloor
   - BreakableWall
   - PlayerEnv
+  - LevelObjective
   layers:
   - Default
   - TransparentFX

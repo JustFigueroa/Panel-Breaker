@@ -8,6 +8,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 652033850869047583, guid: 671418801db4c4f5790cbd1bc16d620a, type: 3}
+      propertyPath: m_Color.b
+      value: 0.39215687
+      objectReference: {fileID: 0}
+    - target: {fileID: 652033850869047583, guid: 671418801db4c4f5790cbd1bc16d620a, type: 3}
+      propertyPath: m_Color.g
+      value: 0.39215687
+      objectReference: {fileID: 0}
+    - target: {fileID: 652033850869047583, guid: 671418801db4c4f5790cbd1bc16d620a, type: 3}
+      propertyPath: m_Color.r
+      value: 0.7254902
+      objectReference: {fileID: 0}
     - target: {fileID: 1350163719223376473, guid: 671418801db4c4f5790cbd1bc16d620a, type: 3}
       propertyPath: m_Name
       value: Smashable Ground Variant

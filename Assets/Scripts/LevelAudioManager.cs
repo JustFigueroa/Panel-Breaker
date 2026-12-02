@@ -17,7 +17,7 @@ public class LevelAudioManager : MonoBehaviour
         if (instance == null)
         {
             instance = this;
-            PlaySound(themeSound);
+            PlaySound(themeSound, 1f);
 
         }
         else
@@ -26,8 +26,35 @@ public class LevelAudioManager : MonoBehaviour
         }
     }
 
-    public void PlaySound(AudioClip sound)
+    public void PlaySound(AudioClip sound, float volume)
     {
-        levelSoundEffectAudio.PlayOneShot(sound);
+        if (sound != null && levelSoundEffectAudio != null)
+        {
+            levelSoundEffectAudio.PlayOneShot(sound, volume);
+        }
     }
+    public void PlayWinSound(AudioClip sound, float volume)
+    {
+        PlaySound(sound, volume);
+    }
+
+    public void StopOtherAudio(AudioSource audioToKeep)
+{
+    AudioSource[] allAudioSources = FindObjectsOfType<AudioSource>();
+
+    foreach (AudioSource audioSource in allAudioSources)
+    {
+        if (audioSource != audioToKeep)
+        {
+            audioSource.Stop();
+            audioSource.mute = true;
+        }
+    }
+
+    if (audioToKeep != null)
+    {
+        audioToKeep.Stop();
+        audioToKeep.mute = false;
+    }
+}
 }

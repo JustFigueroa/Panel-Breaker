@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class PlayerController : MonoBehaviour
@@ -107,13 +108,16 @@ public class PlayerController : MonoBehaviour
             if (canGroundSmash)
             {
                 Destroy(other.gameObject);
+                canGroundSmash = false;
+
             }
         }
-        else if (other.gameObject.CompareTag("BreakableWall")){
+        if (other.gameObject.CompareTag("BreakableWall")){
             if (isDashing){
                 Destroy(other.gameObject);
             }
         }
+
     }
 
 
@@ -132,8 +136,8 @@ public class PlayerController : MonoBehaviour
     }
 
     public void PushBackPlayer(float directionX, float directionY){
-        PlayerAudioManager.instance.PlaySound(PlayerAudioManager.instance.hurtSound);
-        PlayerAudioManager.instance.PlaySound(PlayerAudioManager.instance.powSound);
+        PlayerAudioManager.instance.PlayHurtSound();
+        PlayerAudioManager.instance.PlayPowSound();
 
         rb.linearVelocity = new Vector2(directionX * KnockBackForce, directionY * KnockBackForce);
         knockbackTimer = 0.5f;
@@ -147,7 +151,9 @@ public class PlayerController : MonoBehaviour
         {
             return;
         }
-        PlayerAudioManager.instance.PlaySound(PlayerAudioManager.instance.dashGruntSound);
+        PlayerAudioManager.instance.PlayDashGruntSound();
+        PlayerAudioManager.instance.PlayDashSound();
+
         //PlayerAudioManager.instance.PlaySound(PlayerAudioManager.instance.dashSound);
         dashDirection = direction;
         dashTimer = dashDuration;
@@ -236,7 +242,7 @@ public class PlayerController : MonoBehaviour
         //Jump Logic
         if (Input.GetKeyDown(KeyCode.Space) && isGrounded)
         {
-            PlayerAudioManager.instance.PlaySound(PlayerAudioManager.instance.jumpGruntSound);
+            PlayerAudioManager.instance.PlayJumpGruntSound();
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
             thisJump--;
             
@@ -245,7 +251,7 @@ public class PlayerController : MonoBehaviour
         //Double Jump Feature, maybe pickup item can increase this value 
         else if (Input.GetKeyDown(KeyCode.Space) && !isGrounded && thisJump > 0)
         {
-            PlayerAudioManager.instance.PlaySound(PlayerAudioManager.instance.jumpGruntSound);
+            PlayerAudioManager.instance.PlayJumpGruntSound();
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
             thisJump--;
         }
@@ -267,7 +273,7 @@ public class PlayerController : MonoBehaviour
             footstepTimer -= Time.deltaTime;
             if (footstepTimer <= 0f)
             {
-                PlayerAudioManager.instance.PlaySound(PlayerAudioManager.instance.runSound);
+                PlayerAudioManager.instance.PlayRunSound();
                 footstepTimer = footstepInterval;
             }
         }
@@ -277,16 +283,30 @@ public class PlayerController : MonoBehaviour
     }
 
     private bool HandleHealthCheck()
-    {        
+    {
         if (health <= 0)
         {
-        anim.SetBool("isDead", true);
-        Destroy(this);
-        isDead = true;
+            if (!isDead)
+            {
+                isDead = true;
+
+                anim.SetBool("isDead", true);
+
+                LevelAudioManager.instance.StopOtherAudio(
+                    PlayerAudioManager.instance.playerSoundEffectAudio
+                );
+
+                PlayerAudioManager.instance.PlayLoseSound();
+
+                Invoke(nameof(PauseGame), .5f);
+            }
+
+            return true;
         }
-        else isDead = false;
-        return isDead;
+        isDead = false;
+        return false;
     }
+
     private bool HandleKnockbackCheck()
     {   
         if (knockbackTimer > 0f){
@@ -358,5 +378,9 @@ public class PlayerController : MonoBehaviour
         health -= damage;
 
         Debug.Log("[test test] Remaining HP: " + health); // test test
+    }
+    private void PauseGame()
+    {
+        Time.timeScale = 0f;
     }
 }
