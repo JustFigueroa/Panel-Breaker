@@ -1,2 +1,13 @@
 fileFormatVersion: 2
 guid: 92579c971a37c2941aace251cc2500d4
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - deathEffect: {fileID: 6539930175212420699, guid: efd27122116250a4598d584d591895ff, type: 3}
+  - deathSound: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

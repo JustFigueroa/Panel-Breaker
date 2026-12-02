@@ -1,2 +1,13 @@
 fileFormatVersion: 2
 guid: ed8be9c5a44e5424f9dd7bd316e7c7d0
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - breakEffect: {fileID: 6539930175212420699, guid: b487cb76e51c3604ea5944f1f2e60046, type: 3}
+  - breakSound: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
