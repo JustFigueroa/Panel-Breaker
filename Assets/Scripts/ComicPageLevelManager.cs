@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using System.Collections;
 
 public class ComicPageLevelManager : MonoBehaviour
 {
@@ -8,6 +9,8 @@ public class ComicPageLevelManager : MonoBehaviour
 
     [Header("Level Settings")]
     public float levelTime = 60f;
+    public float victoryDelay = 1f;
+    private bool victoryPending = false;
     public bool freezeTimeOnEnd = true;
     public PlayerController player;
     public bool waitForStartPanel = true;
@@ -58,7 +61,7 @@ public class ComicPageLevelManager : MonoBehaviour
         }
 
         // Stop the countdown once the level is over.
-        if (levelEnded) return;
+        if (levelEnded || victoryPending) return;
 
         // Let the player practice without spending time.
         if (!LevelStarted) return;
@@ -73,7 +76,10 @@ public class ComicPageLevelManager : MonoBehaviour
             EndLevel(false, "TIME UP");
         // An empty test scene should not automatically count as a win.
         else if (totalEnemies > 0 && remainingEnemies == 0)
-            EndLevel(true, "PAGE CLEARED");
+        {
+            victoryPending = true;
+            StartCoroutine(DelayedVictory());
+        }
 
     }
 
@@ -89,6 +95,29 @@ public class ComicPageLevelManager : MonoBehaviour
     public void EnemyKilled()
     {
         remainingEnemies = Mathf.Max(0, remainingEnemies - 1);
+    }
+
+    // allow the player to land before ending the level (fix glitch)
+    private IEnumerator DelayedVictory()
+    {
+        yield return new WaitForSeconds(victoryDelay);
+
+        // wait until the player lands on the ground.
+        while (player != null && !player.GetIsGrounded())
+        {
+            if (player.IsDead)
+            {
+                EndLevel(false, "YOU DIED");
+                yield break;
+            }
+
+            yield return null;
+        }
+
+        if (player != null && player.IsDead)
+            EndLevel(false, "YOU DIED");
+        else
+            EndLevel(true, "PAGE CLEARED");
     }
 
     // Show the result and optionally pause the game.
@@ -108,6 +137,13 @@ public class ComicPageLevelManager : MonoBehaviour
 
         // Reload the current scene to restore enemies, panels, health and timer.
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+
+    // another option for like a main menu select thing
+    public void ReturnToLevelSelect()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene("Level Select");
     }
 
     private void OnDestroy()
