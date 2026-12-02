@@ -81,7 +81,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: -8805742732114782646, guid: d5b5e67892c3f44999a9981e222847e7, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 2161581f2a7494d55a3174dd7b89e332, type: 3}
   m_Color: {r: 1, g: 0, b: 0, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -193,7 +193,6 @@ MonoBehaviour:
   attackDamage: 10
   attackCooldown: 1.5
   scatterSpeed: 3
-  scatterHeight: 0
 --- !u!1 &8855278020618623780
 GameObject:
   m_ObjectHideFlags: 0
