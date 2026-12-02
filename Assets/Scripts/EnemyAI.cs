@@ -27,6 +27,7 @@ public class EnemyAI : MonoBehaviour
     private int direction = 1;
     public float scatterSpeed = 1f;
     private bool isScattering = false;
+    public float scatterHeight = 0f;
 
     void Start()
     {
@@ -87,7 +88,7 @@ public class EnemyAI : MonoBehaviour
 
     void Update()
     {
-        if (player.transform.position.y > transform.position.y)
+        if (player.transform.position.y > transform.position.y + scatterHeight)
             {
                 scatter();
             }

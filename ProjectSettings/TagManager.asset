@@ -11,6 +11,7 @@ TagManager:
   - PlayerHitbox
   - BreakableFloor
   - BreakableWall
+  - PlayerEnv
   layers:
   - Default
   - TransparentFX

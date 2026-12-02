@@ -56,7 +56,7 @@ public class EnemyControl : MonoBehaviour
                 KnockbackDirectionY = -1f;
             PushBackEnemy(KnockbackDirectionX, KnockbackDirectionY);
         }
-        if (other.CompareTag("Player"))
+        if (other.CompareTag("PlayerEnv"))
         {
             PlayerController player = other.GetComponent<PlayerController>();
             if (transform.position.y < other.transform.position.y && !player.GetIsDashing())
