@@ -1,386 +1,730 @@
-using Unity.VisualScripting;
 using UnityEngine;
+using System.Collections.Generic;
+
+// Controls player movement, combat, health, audio and animations.
+// EnemyControl handles alien deaths.
+// BreakableWall handles panel destruction.
+// ComicPageLevelManager checks if the player is dead.
 
 public class PlayerController : MonoBehaviour
 {
     private Rigidbody2D rb;
     private Animator anim;
 
-    private float health = 100; //Player health, when 0 player dies game over or something
-    //BASIC MOVEMENT VARIABLES//
-    float moveInput;
-    public float moveSpeed = 5f; //Speed the palyer moves left and right
-    public float footstepInterval = 0.5f; // Interval between footstep sounds
-    private float footstepTimer = 0f; // Timer for footstep sounds
-    //END BASIC MOVEMENT VARIABLES//
-    //START DASH VARIABLES//
-    public float dashSpeed; //Speed player dashes in. Varies for horizontal / Vertical
-    public float horizontalDashSpeed = 15f; //Speed player dashes horizontally
-    public float verticalDashSpeed = 10f; //Speed player dashes vertically
-    public float dashDuration = 0.15f; //Duration of the dash in seconds
-    public float doubleTapTime = .25f; //Time window for double tap input to trigger dash
-    private float dashTimer; //Timer for dash duration. when > 0 player is dashing and cant move
-    private float lastLeftPress = -1f; //Time of last left key press
-    private float lastRightPress = -1f; //Time of last right key press
-    private float lastUpPress = -1f; //Time of last up key press
-    private float lastDownPress = -1f; //Time of last down key press
-    private Vector2 dashDirection; //Direction player dashes in, set by double tap input
-    //END DASH VARIABLES//
-    //START KNOCKBACK VARIABLES//
-    private float KnockbackDirectionX; // Direction player is pushed when hit by hazard / enemy X
-    private float KnockbackDirectionY; // Direction player is pushed when hit by hazard / enemy Y
-    public float knockbackTimer = 0f; //Time player is knocked back and cant move after being hit by hazard / enemy
-    public float KnockBackForce = 5f; //Force applied when hit by hazard / enemy
-    //END KNOCKBACKVARIABLES//
-    //START WALLSLIDE VARIABLES//
+    private float health = 100f;
+
+    // BASIC MOVEMENT VARIABLES
+    public float moveSpeed = 7.5f;
+    public float footstepInterval = 0.3f;
+
+    private float moveInput;
+    private float footstepTimer = 0f;
+
+    // DASH VARIABLES
+    public float dashSpeed;
+    public float horizontalDashSpeed = 15f;
+    public float verticalDashSpeed = 10f;
+    public float dashDuration = 0.15f;
+    public float dashCooldown = 0f;
+    public KeyCode dashKey = KeyCode.LeftShift;
+
+    public bool enableDoubleTapDash = false;
+    public float doubleTapTime = 0.25f;
+    public bool rechargeAirDashAfterCooldown = false;
+
+    private float dashTimer;
+    private float cooldownTimer;
+
+    private float lastLeftPress = float.NegativeInfinity;
+    private float lastRightPress = float.NegativeInfinity;
+    private float lastUpPress = float.NegativeInfinity;
+
+    private Vector2 dashDirection;
+    private bool canDashHor = true;
+    private bool canDashVert = true;
+    private float normalGravity;
+
+    // GROUND POUND VARIABLES
+    public float groundPoundSpeed = 42f;
+    public bool canGroundPound = true;
+    public bool breakPanelsWithGroundPound = true;
+
+    private bool isGroundPounding;
+
+    // KNOCKBACK VARIABLES
+    public float knockbackTimer = 0f;
+    public float KnockBackForce = 5f;
+
+    // WALL SLIDE VARIABLES
     public float wallSlideSpeed = 2f;
-    //END WALLSLIDE VARIABLES
-    //START JUMP VARIABLES//
-    public float jumpForce = 5f; //Force applied when player jumps
-    private int thisJump = 2; //Number of possible player jumps. used for double jump feature
-    //END JUMP VARIABLES//
+    public float wallJumpHorizontal = 8f;
+    public float wallJumpLockTime = 0.13f;
 
-    //Bools used for verification checks and animation purposes;
-    private bool isGrounded, isDashing, isRunning, isSliding, isKnockedback, isDead, canGroundSmash;  
-    private bool canDashHor, canDashVert, wallOnLeft, wallOnRight;
+    private float wallLockTimer;
+    private int wallSide;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    private void Start()
+    // JUMP VARIABLES
+    public float jumpForce = 10f;
+    public float fallMultiplier = 2.8f;
+    public float maxFallSpeed = 25f;
+
+    private int thisJump = 2;
+
+    // STATE VARIABLES
+    private bool isGrounded;
+    private bool isDashing;
+    private bool isRunning;
+    private bool isSliding;
+    private bool isKnockedback;
+    private bool isDead;
+
+    private readonly HashSet<Collider2D> grounds = new HashSet<Collider2D>();
+    private readonly HashSet<Collider2D> walls = new HashSet<Collider2D>();
+
+    public float CurrentHealth => Mathf.Clamp(health, 0f, 100f);
+    public bool IsDead => isDead;
+    public bool IsDashing => isDashing;
+    public bool IsGroundPounding => isGroundPounding;
+    public bool IsDashAttacking => isDashing || isGroundPounding;
+
+    public bool GetIsGrounded()
+    {
+        return isGrounded;
+    }
+
+    public bool GetIsDashing()
+    {
+        return isDashing;
+    }
+
+
+    private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
         anim = GetComponent<Animator>();
 
+        normalGravity = rb.gravityScale;
+        rb.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
     }
 
-    // Update is called once per frame
-    void Update()
+
+    private void Update()
     {
-        if (HandleHealthCheck()) return;
-        if (HandleKnockbackCheck()) return;
-        if (HandleDashCheck()) return;
-        HandleInput();
-        HandleWallSlide();
-    }
-
-
-    void OnTriggerEnter2D(Collider2D other)
-    {
-        //Ground check used for jump feature and animation purposes also resets jump counter
-        if (other.CompareTag("Ground") || other.CompareTag("BreakableFloor"))
-        {
-            isGrounded = true;
-            anim.SetBool("isGrounded", true);
-            thisJump = 2;
-            canDashHor = true;
-            canDashVert = true;
-        }
-        //hazard check used for knockback and health reduction
-        if (other.CompareTag("Hazard"))
-        {
-            health -= 20;
-            if (transform.position.x > other.transform.position.x)
-                KnockbackDirectionX = 1f;
-            else
-                KnockbackDirectionX = -1f;
-            if (transform.position.y > other.transform.position.y)
-                KnockbackDirectionY = 1f;
-            else
-                KnockbackDirectionY = -1f;
-            PushBackPlayer(KnockbackDirectionX, KnockbackDirectionY);
-        }
-        if (other.gameObject.CompareTag("Wall") && !isGrounded){
-            isSliding = true;
-            anim.SetBool("isSliding", true);
-            if (thisJump <= 0)
-                thisJump++;
-            if (other.bounds.center.x < transform.position.x)
-            {
-
-                wallOnLeft = true;
-            }
-            else
-            {
-
-                wallOnRight = true;
-            }
-        }
-        if (other.gameObject.CompareTag("BreakableFloor")){
-            if (canGroundSmash)
-            {
-                Destroy(other.gameObject);
-                canGroundSmash = false;
-
-            }
-        }
-        if (other.gameObject.CompareTag("BreakableWall")){
-            if (isDashing){
-                Destroy(other.gameObject);
-            }
-        }
-
-    }
-
-
-
-    void OnTriggerExit2D(Collider2D other){
-        if (other.CompareTag("Ground") || other.CompareTag("BreakableFloor")){
-           isGrounded = false;
-           anim.SetBool("isGrounded", false);
-        }
-        if (other.CompareTag("Wall")){
-            isSliding = false;
-            wallOnLeft = false;
-            wallOnRight = false;
-            anim.SetBool("isSliding", false);
-        }
-    }
-
-    public void PushBackPlayer(float directionX, float directionY){
-        PlayerAudioManager.instance.PlayHurtSound();
-        PlayerAudioManager.instance.PlayPowSound();
-
-        rb.linearVelocity = new Vector2(directionX * KnockBackForce, directionY * KnockBackForce);
-        knockbackTimer = 0.5f;
-    }
-    //overload for pushback player. Used whne stomping enemy
-    public void PushBackPlayer(float directionY){
-        rb.linearVelocity = new Vector2(0f, directionY * KnockBackForce);
-        }
-    private void StartDash(Vector2 direction){
-        if (dashTimer > 0f)
+        if (HandleHealthCheck())
         {
             return;
         }
-        PlayerAudioManager.instance.PlayDashGruntSound();
-        PlayerAudioManager.instance.PlayDashSound();
 
-        //PlayerAudioManager.instance.PlaySound(PlayerAudioManager.instance.dashSound);
-        dashDirection = direction;
-        dashTimer = dashDuration;
+        moveInput = Input.GetAxisRaw("Horizontal");
 
-        if (direction == Vector2.up){
-            dashSpeed = verticalDashSpeed;
+        if (knockbackTimer > 0f || IsDashAttacking)
+        {
+            return;
         }
-        else{
-            dashSpeed = horizontalDashSpeed;
-        }
+
+        HandleInput();
     }
+
+
+    private void FixedUpdate()
+    {
+        if (isDead)
+        {
+            return;
+        }
+
+        cooldownTimer = Mathf.Max(0f, cooldownTimer - Time.fixedDeltaTime);
+        wallLockTimer = Mathf.Max(0f, wallLockTimer - Time.fixedDeltaTime);
+
+        RefreshGroundAndWallState();
+
+        if (HandleKnockbackCheck())
+        {
+            return;
+        }
+
+        if (HandleDashCheck())
+        {
+            return;
+        }
+
+        HandleMovement();
+        HandleWallSlide();
+        HandleRunAnimation();
+    }
+
 
     private void HandleInput()
     {
-        //Horizontal Movement
-        moveInput = Input.GetAxisRaw("Horizontal");
-        rb.linearVelocity = new Vector2(moveInput * moveSpeed, rb.linearVelocity.y);
-        if (rb.linearVelocity.x < 0 && transform.localScale.x > 0){
-            transform.localScale = new Vector3(transform.localScale.x * -1, transform.localScale.y, transform.localScale.z);   
-            }
-        else if (rb.linearVelocity.x > 0 && transform.localScale.x < 0){
-             transform.localScale = new Vector3(transform.localScale.x * -1, transform.localScale.y, transform.localScale.z);   
-        }
-        //Dash Logic
-        if (Input.GetKeyDown(KeyCode.A) && canDashHor)
+        if (Input.GetKeyDown(dashKey) || Input.GetKeyDown(KeyCode.RightShift))
         {
-            
-            if (Time.time - lastLeftPress <= doubleTapTime)
-            {
-                StartDash(Vector2.left);
-                lastLeftPress = -1f;
-                if (!isGrounded)
-                canDashHor = false;
-            }
-            else
-            {
-                lastLeftPress = Time.time;
-            }
-        }
-
-        if (Input.GetKeyDown(KeyCode.D) && canDashHor){
-
-
-            if (Time.time - lastRightPress <= doubleTapTime)
-            {
-                StartDash(Vector2.right);
-                lastRightPress = -1f;
-                if (!isGrounded)
-                canDashHor = false;
-
-            }
-            else
-            {
-                lastRightPress = Time.time;
-            }
-        }
-
-        if (Input.GetKeyDown(KeyCode.W) && canDashVert)
-        {
-            if(Time.time - lastUpPress <= doubleTapTime)
-            {
-                StartDash(Vector2.up);
-                lastUpPress = -1f;
-                canDashVert = false;
-            }
-            else
-            {
-                lastUpPress = Time.time;
-            }
-        }
-        if (Input.GetKeyDown(KeyCode.S))
-        {
-            if(Time.time - lastDownPress <= doubleTapTime)
+            if (Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.DownArrow))
             {
                 StartDash(Vector2.down);
-                canGroundSmash = true;
-                lastDownPress = -1f;
+            }
+            else if (Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.UpArrow))
+            {
+                StartDash(Vector2.up);
             }
             else
             {
-                lastDownPress = Time.time;
-                canGroundSmash = false;
+                StartDash(moveInput < 0f || (moveInput == 0f && transform.localScale.x < 0f) ? Vector2.left : Vector2.right);
             }
         }
-        
-        //Jump Logic
-        if (Input.GetKeyDown(KeyCode.Space) && isGrounded)
-        {
-            PlayerAudioManager.instance.PlayJumpGruntSound();
-            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
-            thisJump--;
-            
-        }
 
-        //Double Jump Feature, maybe pickup item can increase this value 
-        else if (Input.GetKeyDown(KeyCode.Space) && !isGrounded && thisJump > 0)
+        if (enableDoubleTapDash)
         {
-            PlayerAudioManager.instance.PlayJumpGruntSound();
-            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
-            thisJump--;
-        }
-
-        //Run logic for sound and anim
-        if (Mathf.Abs(rb.linearVelocity.x) > 0.01f && isGrounded)
-        {
-            isRunning = true;
-            anim.SetBool("isRunning", true);
-        }
-        else 
-        {
-            isRunning = false;
-            anim.SetBool("isRunning", false);
-        }
-
-        if (isRunning)
-        {
-            footstepTimer -= Time.deltaTime;
-            if (footstepTimer <= 0f)
+            if (Input.GetKeyDown(KeyCode.A))
             {
-                PlayerAudioManager.instance.PlayRunSound();
-                footstepTimer = footstepInterval;
+                CheckDoubleTap(ref lastLeftPress, Vector2.left);
             }
-        }
-        else footstepTimer = 0f;
 
-
-    }
-
-    private bool HandleHealthCheck()
-    {
-        if (health <= 0)
-        {
-            if (!isDead)
+            if (Input.GetKeyDown(KeyCode.D))
             {
-                isDead = true;
-
-                anim.SetBool("isDead", true);
-
-                LevelAudioManager.instance.StopOtherAudio(
-                    PlayerAudioManager.instance.playerSoundEffectAudio
-                );
-
-                PlayerAudioManager.instance.PlayLoseSound();
-
-                Invoke(nameof(PauseGame), .5f);
+                CheckDoubleTap(ref lastRightPress, Vector2.right);
             }
 
-            return true;
-        }
-        isDead = false;
-        return false;
-    }
-
-    private bool HandleKnockbackCheck()
-    {   
-        if (knockbackTimer > 0f){
-                knockbackTimer -= Time.deltaTime;
-                isKnockedback = true;
-                anim.SetBool("isKnockedback", true);
+            if (Input.GetKeyDown(KeyCode.W))
+            {
+                CheckDoubleTap(ref lastUpPress, Vector2.up);
+            }
         }
         else
         {
-            isKnockedback = false;
-            anim.SetBool("isKnockedback", false);
+            lastLeftPress = float.NegativeInfinity;
+            lastRightPress = float.NegativeInfinity;
+            lastUpPress = float.NegativeInfinity;
         }
-        return isKnockedback;
+
+        if (Input.GetKeyDown(KeyCode.S) || Input.GetKeyDown(KeyCode.DownArrow))
+        {
+            StartDash(Vector2.down);
+        }
+
+        if (IsDashAttacking)
+        {
+            return;
+        }
+
+        if (!Input.GetKeyDown(KeyCode.Space))
+        {
+            return;
+        }
+
+        if (!isGrounded && wallSide != 0 && wallLockTimer <= 0f)
+        {
+            rb.linearVelocity = new Vector2(-wallSide * wallJumpHorizontal, jumpForce);
+            wallLockTimer = wallJumpLockTime;
+
+            Face(-wallSide);
+            thisJump = Mathf.Max(0, thisJump - 1);
+        }
+        else if (thisJump > 0)
+        {
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
+            thisJump--;
+        }
+        else
+        {
+            return;
+        }
+
+        isGrounded = false;
+        rb.gravityScale = normalGravity;
+
+        if (PlayerAudioManager.instance != null)
+        {
+            PlayerAudioManager.instance.PlayJumpGruntSound();
+        }
     }
+
+
+    private void CheckDoubleTap(ref float lastPress, Vector2 direction)
+    {
+        if (Time.time - lastPress <= doubleTapTime)
+        {
+            StartDash(direction);
+            lastPress = float.NegativeInfinity;
+        }
+        else
+        {
+            lastPress = Time.time;
+        }
+    }
+
+
+    private void HandleMovement()
+    {
+        Vector2 playerVelocity = rb.linearVelocity;
+
+        if (wallLockTimer <= 0f)
+        {
+            playerVelocity.x = moveInput * moveSpeed;
+
+            if (moveInput != 0f)
+            {
+                Face(moveInput);
+            }
+        }
+
+        playerVelocity.y = Mathf.Max(playerVelocity.y, -maxFallSpeed);
+        rb.linearVelocity = playerVelocity;
+
+        rb.gravityScale = playerVelocity.y < 0f ? normalGravity * fallMultiplier : normalGravity;
+    }
+
+
+    private void Face(float direction)
+    {
+        Vector3 scale = transform.localScale;
+        scale.x = Mathf.Abs(scale.x) * Mathf.Sign(direction);
+        transform.localScale = scale;
+    }
+
+
+    private void StartDash(Vector2 direction)
+    {
+        if (IsDashAttacking || cooldownTimer > 0f)
+        {
+            return;
+        }
+
+        if (direction.y < 0f && (!canGroundPound || isGrounded))
+        {
+            return;
+        }
+
+        if (direction.y > 0f && !canDashVert)
+        {
+            return;
+        }
+
+        if (direction.x != 0f && !canDashHor)
+        {
+            return;
+        }
+
+        dashDirection = direction;
+        dashTimer = dashDuration;
+
+        isGroundPounding = direction.y < 0f;
+        isDashing = !isGroundPounding;
+
+        dashSpeed = isGroundPounding ? groundPoundSpeed : direction.y > 0f ? verticalDashSpeed : horizontalDashSpeed;
+
+        if (direction.y > 0f)
+        {
+            canDashVert = false;
+        }
+
+        if (direction.x != 0f)
+        {
+            if (!isGrounded)
+            {
+                canDashHor = false;
+            }
+
+            Face(direction.x);
+        }
+
+        rb.gravityScale = isGroundPounding ? 0f : normalGravity;
+        rb.linearVelocity = direction * dashSpeed;
+
+        SetAnimation("isDashingHor", direction.x != 0f);
+        SetAnimation("isDashingVert", direction.y > 0f);
+        SetAnimation("isRunning", false);
+        SetAnimation("isSliding", false);
+
+        if (PlayerAudioManager.instance != null)
+        {
+            PlayerAudioManager.instance.PlayDashGruntSound();
+            PlayerAudioManager.instance.PlayDashSound();
+        }
+    }
+
+
     private bool HandleDashCheck()
     {
-
-        if (dashTimer > 0)
+        if (!IsDashAttacking)
         {
-            dashTimer -= Time.deltaTime;
-            rb.linearVelocity = dashDirection * dashSpeed;
-            isDashing = true;
-            if (dashDirection.x == -1 || dashDirection.x == 1)
-                anim.SetBool("isDashingHor", true);
-            else if (dashDirection.y == 1)
-                anim.SetBool("isDashingVert", true);
-
-        } 
-        else 
-        {
-            isDashing = false;
-            anim.SetBool("isDashingHor", false);
-            anim.SetBool("isDashingVert", false);
-
-
+            return false;
         }
-        return isDashing;
+
+        if (isGroundPounding || dashTimer > 0f)
+        {
+            dashTimer -= Time.fixedDeltaTime;
+            rb.linearVelocity = dashDirection * dashSpeed;
+            return true;
+        }
+
+        EndDash();
+        return false;
     }
+
+
+    private void EndDash()
+    {
+        if (!IsDashAttacking)
+        {
+            return;
+        }
+
+        isDashing = false;
+        isGroundPounding = false;
+        dashTimer = 0f;
+        cooldownTimer = dashCooldown;
+
+        rb.gravityScale = normalGravity;
+
+        SetAnimation("isDashingHor", false);
+        SetAnimation("isDashingVert", false);
+    }
+
+
+    private void RefreshGroundAndWallState()
+    {
+        grounds.RemoveWhere(c => c == null || !c.enabled || !c.gameObject.activeInHierarchy);
+        walls.RemoveWhere(c => c == null || !c.enabled || !c.gameObject.activeInHierarchy);
+
+        bool landed = grounds.Count > 0 && rb.linearVelocity.y <= 0.01f;
+        bool justLanded = landed && !isGrounded;
+
+        if (justLanded)
+        {
+            thisJump = 2;
+        }
+
+        if (!landed && isGrounded && thisJump == 2)
+        {
+            thisJump = 1;
+        }
+
+        isGrounded = landed;
+
+        if (justLanded || (rechargeAirDashAfterCooldown && cooldownTimer <= 0f && !IsDashAttacking))
+        {
+            canDashHor = true;
+            canDashVert = true;
+        }
+
+        wallSide = 0;
+
+        foreach (Collider2D wall in walls)
+        {
+            int side = wall.bounds.center.x < transform.position.x ? -1 : 1;
+
+            if (wallSide == 0 || moveInput * side > 0f)
+            {
+                wallSide = side;
+            }
+        }
+
+        SetAnimation("isGrounded", isGrounded);
+    }
+
+
     private void HandleWallSlide()
     {
-        if (!isSliding)
-        return;
-        if (rb.linearVelocity.y < -wallSlideSpeed)
+        isSliding = !isGrounded && wallSide != 0 && moveInput * wallSide > 0f && rb.linearVelocity.y < 0f && wallLockTimer <= 0f;
+
+        if (isSliding)
         {
-            rb.linearVelocity = new Vector2(rb.linearVelocity.x, - wallSlideSpeed);
-        }
-        if (wallOnLeft && moveInput < 0f)
-        {
-            rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
-        }
-        if (wallOnRight && moveInput > 0f)
-        {
-            rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
+            rb.linearVelocity = new Vector2(0f, Mathf.Max(rb.linearVelocity.y, -wallSlideSpeed));
         }
 
-    }
-    public bool GetIsGrounded()
-    {
-        return isGrounded;      
-    }
-    public bool GetIsDashing()
-    {
-        return isDashing;      
+        SetAnimation("isSliding", isSliding);
     }
 
-    // allow enemy to damage player
+
+    private void HandleRunAnimation()
+    {
+        isRunning = isGrounded && Mathf.Abs(rb.linearVelocity.x) > 0.01f;
+        SetAnimation("isRunning", isRunning);
+
+        if (!isRunning)
+        {
+            footstepTimer = 0f;
+            return;
+        }
+
+        footstepTimer -= Time.fixedDeltaTime;
+
+        if (footstepTimer <= 0f)
+        {
+            if (PlayerAudioManager.instance != null)
+            {
+                PlayerAudioManager.instance.PlayRunSound();
+            }
+
+            footstepTimer = footstepInterval;
+        }
+    }
+
+
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (TryKillAlien(other) || TryBreakPanel(other))
+        {
+            return;
+        }
+
+        if (other.CompareTag("Ground") || other.CompareTag("BreakableFloor"))
+        {
+            grounds.Add(other);
+        }
+
+        if (other.CompareTag("Wall") || other.CompareTag("BreakableWall"))
+        {
+            walls.Add(other);
+        }
+
+        if (other.CompareTag("Hazard"))
+        {
+            TakeDamage(20f);
+
+            if (!isDead)
+            {
+                PushBackPlayer(transform.position.x > other.transform.position.x ? 1f : -1f, transform.position.y > other.transform.position.y ? 1f : -1f);
+            }
+        }
+    }
+
+
+    private void OnTriggerExit2D(Collider2D other)
+    {
+        grounds.Remove(other);
+        walls.Remove(other);
+    }
+
+
+    private void OnTriggerStay2D(Collider2D other)
+    {
+        if (!TryKillAlien(other))
+        {
+            TryBreakPanel(other);
+        }
+    }
+
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        HandleAttackCollision(collision);
+    }
+
+
+    private void OnCollisionStay2D(Collision2D collision)
+    {
+        HandleAttackCollision(collision);
+    }
+
+
+    private void HandleAttackCollision(Collision2D collision)
+    {
+        if (!IsDashAttacking || isDead || TryKillAlien(collision.collider))
+        {
+            return;
+        }
+
+        if (TryBreakPanel(collision.collider))
+        {
+            return;
+        }
+
+        if (!isGroundPounding)
+        {
+            return;
+        }
+
+        foreach (ContactPoint2D contact in collision.contacts)
+        {
+            if (Vector2.Dot(contact.normal, dashDirection) >= -0.5f)
+            {
+                continue;
+            }
+
+            EndDash();
+            rb.linearVelocity = Vector2.zero;
+            return;
+        }
+    }
+
+
+    private bool TryBreakPanel(Collider2D otherCollider)
+    {
+        if (!IsDashAttacking || isDead)
+        {
+            return false;
+        }
+
+        BreakableWall breakablePanel = otherCollider.GetComponentInParent<BreakableWall>();
+
+        if (breakablePanel == null)
+        {
+            return false;
+        }
+
+        if (isGroundPounding && !breakPanelsWithGroundPound)
+        {
+            return false;
+        }
+
+        bool isFloor = otherCollider.CompareTag("BreakableFloor") || breakablePanel.CompareTag("BreakableFloor");
+        bool isWall = otherCollider.CompareTag("BreakableWall") || breakablePanel.CompareTag("BreakableWall");
+
+        if (dashDirection.x != 0f && isFloor)
+        {
+            return false;
+        }
+
+        if (dashDirection.y != 0f && isWall && !isFloor)
+        {
+            return false;
+        }
+
+        Vector2 directionToPanel = (Vector2)otherCollider.bounds.center - rb.position;
+
+        if (Vector2.Dot(directionToPanel, dashDirection) < 0f)
+        {
+            return false;
+        }
+
+        if (!breakablePanel.TryBreak(true))
+        {
+            return false;
+        }
+
+        rb.linearVelocity = dashDirection * dashSpeed;
+        return true;
+    }
+
+
+    private bool TryKillAlien(Collider2D other)
+    {
+        if (!IsDashAttacking || isDead)
+        {
+            return false;
+        }
+
+        EnemyControl enemy = other.GetComponentInParent<EnemyControl>();
+
+        if (enemy == null)
+        {
+            return false;
+        }
+
+        enemy.Die();
+        rb.linearVelocity = dashDirection * dashSpeed;
+
+        return true;
+    }
+
+
+    public void PushBackPlayer(float directionX, float directionY)
+    {
+        if (isDead)
+        {
+            return;
+        }
+
+        EndDash();
+
+        if (PlayerAudioManager.instance != null)
+        {
+            PlayerAudioManager.instance.PlayHurtSound();
+            PlayerAudioManager.instance.PlayPowSound();
+        }
+
+        rb.gravityScale = normalGravity;
+        rb.linearVelocity = new Vector2(directionX * KnockBackForce, directionY * KnockBackForce);
+        knockbackTimer = 0.5f;
+    }
+
+
+    public void PushBackPlayer(float directionY)
+    {
+        if (isDead)
+        {
+            return;
+        }
+
+        EndDash();
+        rb.linearVelocity = new Vector2(0f, directionY * KnockBackForce);
+    }
+
+
+    private bool HandleKnockbackCheck()
+    {
+        isKnockedback = knockbackTimer > 0f;
+
+        if (isKnockedback)
+        {
+            knockbackTimer -= Time.fixedDeltaTime;
+        }
+
+        SetAnimation("isKnockedback", isKnockedback);
+
+        if (isKnockedback)
+        {
+            SetAnimation("isRunning", false);
+            SetAnimation("isSliding", false);
+        }
+
+        return isKnockedback;
+    }
+
+
+    private bool HandleHealthCheck()
+    {
+        if (health <= 0f && !isDead)
+        {
+            isDead = true;
+
+            EndDash();
+
+            rb.gravityScale = normalGravity;
+            rb.linearVelocity = Vector2.zero;
+
+            SetAnimation("isRunning", false);
+            SetAnimation("isSliding", false);
+            SetAnimation("isDead", true);
+
+            if (LevelAudioManager.instance != null && PlayerAudioManager.instance != null)
+            {
+                LevelAudioManager.instance.StopOtherAudio(PlayerAudioManager.instance.playerSoundEffectAudio);
+                PlayerAudioManager.instance.PlayLoseSound();
+            }
+        }
+
+        return isDead;
+    }
+
+
     public void TakeDamage(float damage)
     {
-        health -= damage;
+        if (isDead)
+        {
+            return;
+        }
 
-        Debug.Log("[test test] Remaining HP: " + health); // test test
+        health -= damage;
+        HandleHealthCheck();
     }
-    private void PauseGame()
+
+
+    private void SetAnimation(string parameter, bool value)
     {
-        Time.timeScale = 0f;
+        if (anim != null)
+        {
+            anim.SetBool(parameter, value);
+        }
+    }
+
+
+    private void OnDisable()
+    {
+        if (rb != null)
+        {
+            rb.gravityScale = normalGravity;
+        }
     }
 }
