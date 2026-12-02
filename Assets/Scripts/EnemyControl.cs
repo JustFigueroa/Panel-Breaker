@@ -130,6 +130,16 @@ public class EnemyControl : MonoBehaviour
         if (!player.IsDead) player.PushBackPlayer(playerKnockbackDirectionX, playerKnockbackDirectionY);
     }
 
+    // A dash can begin while the player is already touching the enemy.
+    // Only check dash kills here so normal contact damage is not repeated every frame.
+    private void OnTriggerStay2D(Collider2D otherCollider)
+    {
+        if (isDead) return;
+        if (otherCollider.tag != "PlayerEnv" && !otherCollider.CompareTag("Player")) return;
+        PlayerController player = otherCollider.GetComponentInParent<PlayerController>();
+        if (player != null && !player.IsDead && player.IsDashAttacking) Die();
+    }
+
     // Count down the time the enemy spends in knockback.
     private bool HandleKnockbackCheck()
     {

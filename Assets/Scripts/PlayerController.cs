@@ -95,6 +95,8 @@ public class PlayerController : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         anim = GetComponent<Animator>();
         normalGravity = rb.gravityScale;
+        // Check for collisions along the player's movement to reduce tunneling at dash speeds.
+        rb.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
     }
 
     // Update is called once per frame
@@ -309,7 +311,7 @@ public class PlayerController : MonoBehaviour
     // Trigger sensors detect ground, walls, enemies and hazards.
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (TryKillAlien(other)) return;
+        if (TryKillAlien(other) || TryBreakPanel(other)) return;
         if (other.CompareTag("Ground") || other.CompareTag("BreakableFloor")) grounds.Add(other);
         if (other.CompareTag("Wall") || other.CompareTag("BreakableWall")) walls.Add(other);
         //hazard check used for knockback and health reduction
@@ -329,7 +331,10 @@ public class PlayerController : MonoBehaviour
     }
 
     // Stay callbacks also detect attacks that begin while already touching an object.
-    private void OnTriggerStay2D(Collider2D other) => TryKillAlien(other);
+    private void OnTriggerStay2D(Collider2D other)
+    {
+        if (!TryKillAlien(other)) TryBreakPanel(other);
+    }
     private void OnCollisionEnter2D(Collision2D collision) => HandleAttackCollision(collision);
     private void OnCollisionStay2D(Collision2D collision) => HandleAttackCollision(collision);
 
@@ -337,22 +342,43 @@ public class PlayerController : MonoBehaviour
     private void HandleAttackCollision(Collision2D collision)
     {
         if (!IsDashAttacking || isDead || TryKillAlien(collision.collider)) return;
-        // Only break panels directly in the direction of the dash.
+        // Breakable panels should not depend on the angle of a collision at a corner.
+        if (TryBreakPanel(collision.collider)) return;
+
+        // Stop a ground pound when it hits a solid surface underneath the player.
+        if (!isGroundPounding) return;
         foreach (ContactPoint2D contact in collision.contacts)
         {
-            // A negative dot product means the surface faces the incoming attack.
             if (Vector2.Dot(contact.normal, dashDirection) >= -0.5f) continue;
-            BreakableWall wall = collision.collider.GetComponentInParent<BreakableWall>();
-            if (wall != null && (!isGroundPounding || breakPanelsWithGroundPound) && wall.TryBreak(true))
-                rb.linearVelocity = dashDirection * dashSpeed;
-            // Stop a ground pound on a solid or non-breakable surface.
-            else if (isGroundPounding)
-            {
-                EndDash();
-                rb.linearVelocity = Vector2.zero;
-            }
+            EndDash();
+            rb.linearVelocity = Vector2.zero;
             return;
         }
+    }
+
+    // Both trigger sensors and solid collisions can detect a breakable panel.
+    private bool TryBreakPanel(Collider2D otherCollider)
+    {
+        if (!IsDashAttacking || isDead) return false;
+        BreakableWall breakablePanel = otherCollider.GetComponentInParent<BreakableWall>();
+        if (breakablePanel == null) return false;
+        if (isGroundPounding && !breakPanelsWithGroundPound) return false;
+
+        // A horizontal dash breaks walls, not the floor we are standing on.
+        // Vertical attacks break floors or ceilings, not nearby side walls.
+        bool isFloor = otherCollider.CompareTag("BreakableFloor") || breakablePanel.CompareTag("BreakableFloor");
+        bool isWall = otherCollider.CompareTag("BreakableWall") || breakablePanel.CompareTag("BreakableWall");
+        if (dashDirection.x != 0f && isFloor) return false;
+        if (dashDirection.y != 0f && isWall && !isFloor) return false;
+
+        // Ignore panels behind the player, even if a sensor is still touching them.
+        Vector2 directionToPanel = (Vector2)otherCollider.bounds.center - rb.position;
+        if (Vector2.Dot(directionToPanel, dashDirection) < 0f) return false;
+        if (!breakablePanel.TryBreak(true)) return false;
+
+        // Keep moving after the panel disappears.
+        rb.linearVelocity = dashDirection * dashSpeed;
+        return true;
     }
 
     // EnemyControl.Die handles the alien death and its level-count notification.

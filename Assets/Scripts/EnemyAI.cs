@@ -27,7 +27,6 @@ public class EnemyAI : MonoBehaviour
     private int direction = 1;
     public float scatterSpeed = 1f;
     private bool isScattering = false;
-    public float scatterHeight = 0f;
 
     void Start()
     {
@@ -88,7 +87,7 @@ public class EnemyAI : MonoBehaviour
 
     void Update()
     {
-        if (player.transform.position.y > transform.position.y + scatterHeight)
+        if (player.transform.position.y > transform.position.y)
             {
                 scatter();
             }
@@ -187,6 +186,9 @@ public class EnemyAI : MonoBehaviour
 
         PlayerController playerController =
             player.GetComponent<PlayerController>();
+
+        // Do not interrupt a dash or ground pound with a normal enemy attack.
+        if (playerController == null || playerController.IsDead || playerController.IsDashAttacking) return;
 
         // damage the player
         if (playerController != null && playerController.enabled)

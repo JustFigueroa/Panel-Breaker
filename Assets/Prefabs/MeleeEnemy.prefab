@@ -168,6 +168,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b8bd31caa478d406a92553e0e295a317, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  touchDamage: 20
+  enableContactDamage: 0
   knockbackTimer: 1
   KnockBackForce: 5
 --- !u!114 &4440527996325938243
@@ -191,6 +193,7 @@ MonoBehaviour:
   attackDamage: 10
   attackCooldown: 1.5
   scatterSpeed: 3
+  scatterHeight: 0
 --- !u!1 &8855278020618623780
 GameObject:
   m_ObjectHideFlags: 0
