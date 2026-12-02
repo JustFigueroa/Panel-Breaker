@@ -341,7 +341,7 @@ SpriteRenderer:
   m_Size: {x: 0.29, y: 0.83}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!4 &81797576
@@ -1377,7 +1377,7 @@ SpriteRenderer:
   m_Size: {x: 1.46, y: 0.58}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!4 &453597290
@@ -1465,7 +1465,7 @@ SpriteRenderer:
   m_Size: {x: 1.5, y: 0.64}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!4 &470673670
@@ -3055,7 +3055,7 @@ SpriteRenderer:
   m_Size: {x: 0.29, y: 0.83}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!4 &1092943776
@@ -3677,16 +3677,37 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   playerSoundEffectAudio: {fileID: 1501676558}
-  runSound: {fileID: 8300000, guid: b9cbc3e1eedf14048aa60c0517722a46, type: 3}
-  jumpGruntSound: {fileID: 8300000, guid: 62366f183c2e1437a914775d43532d9e, type: 3}
-  jumpSound: {fileID: 0}
-  dashGruntSound: {fileID: 8300000, guid: 48b22a3c3217c4df490ee40f725ee2f6, type: 3}
-  dashSound: {fileID: 0}
-  hurtSound: {fileID: 8300000, guid: 0c1914cb860334f8eb2cdae9352e5616, type: 3}
+  runSound1: {fileID: 0}
+  runSound2: {fileID: 0}
+  runVolume: 1
+  jumpGruntSound1: {fileID: 0}
+  jumpGruntSound2: {fileID: 0}
+  jumpGruntVolume: 1
+  jumpSound1: {fileID: 0}
+  jumpSound2: {fileID: 0}
+  jumpVolume: 1
+  dashGruntSound1: {fileID: 0}
+  dashGruntSound2: {fileID: 0}
+  dashGruntVolume: 1
+  dashSound1: {fileID: 0}
+  dashSound2: {fileID: 0}
+  dashVolume: 1
+  hurtSound1: {fileID: 0}
+  hurtSound2: {fileID: 0}
+  hurtVolume: 1
   deathSound: {fileID: 0}
-  enemyHurtSound: {fileID: 0}
-  enemyDeathSound: {fileID: 0}
-  powSound: {fileID: 8300000, guid: 21066c2afe1dd45688538dae09c67970, type: 3}
+  deathVolume: 1
+  loseSound: {fileID: 0}
+  loseVolume: 1
+  enemyHurtSound1: {fileID: 0}
+  enemyHurtSound2: {fileID: 0}
+  enemyHurtVolume: 1
+  enemyDeathSound1: {fileID: 0}
+  enemyDeathSound2: {fileID: 0}
+  enemyDeathVolume: 1
+  powSound1: {fileID: 0}
+  powSound2: {fileID: 0}
+  powVolume: 1
 --- !u!82 &1501676558
 AudioSource:
   m_ObjectHideFlags: 0
@@ -4252,7 +4273,7 @@ SpriteRenderer:
   m_Size: {x: 1.46, y: 0.58}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!4 &1757403572
@@ -4493,7 +4514,7 @@ SpriteRenderer:
   m_Size: {x: 0.29, y: 0.83}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!4 &1832864231
@@ -4627,7 +4648,7 @@ SpriteRenderer:
   m_Size: {x: 0.29, y: 0.83}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!4 &1839115635
@@ -4714,7 +4735,7 @@ SpriteRenderer:
   m_Size: {x: 1.46, y: 0.58}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!4 &1842619334
@@ -5450,7 +5471,7 @@ SpriteRenderer:
   m_Size: {x: 1.5, y: 0.64}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!4 &2050176273

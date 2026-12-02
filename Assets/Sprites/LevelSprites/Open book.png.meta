@@ -247,7 +247,12 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Open book_0: -8983748607577912317
+      Open book_1: -610110464875595941
+      Open book_2: -6555950889580491585
+      Open book_3: 5301166185840970123
+      Open book_4: -4629180857018224367
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

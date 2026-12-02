@@ -311,22 +311,22 @@ MonoBehaviour:
   hitVolume: 2
   deathSound1: {fileID: 8300000, guid: 2f64105cef73f4fc4a7ec03a1eca5dea, type: 3}
   deathSound2: {fileID: 8300000, guid: 2f64105cef73f4fc4a7ec03a1eca5dea, type: 3}
-  deathVolume: 3
+  deathVolume: 4
   knockbackSound1: {fileID: 8300000, guid: fc009bcb204944cdb8f24d5b15f100e4, type: 3}
   knockbackSound2: {fileID: 8300000, guid: 16e08cf98240146cea1bce41ecb9e5d6, type: 3}
   knockbackVolume: 2
   attackSound1: {fileID: 8300000, guid: d5d98d302c57a475da6acdc84a9705a4, type: 3}
   attackSound2: {fileID: 8300000, guid: d3b839fc062b446a2b16aefbd8b9a6e4, type: 3}
-  attackVolume: 1.5
+  attackVolume: 1
   chaseSound1: {fileID: 8300000, guid: ee30ec7b2b2a5430c9cb4dfe812d5543, type: 3}
   chaseSound2: {fileID: 8300000, guid: ee30ec7b2b2a5430c9cb4dfe812d5543, type: 3}
-  chaseVolume: 0.1
+  chaseVolume: 0.05
   scatterSound1: {fileID: 8300000, guid: 5d2f44de550c8407994edaf4c6c6f43c, type: 3}
   scatterSound2: {fileID: 8300000, guid: 959fdf3fd5c5b499190a32771660bc1c, type: 3}
-  scatterVolume: 0.1
+  scatterVolume: 0.05
   patrolSound1: {fileID: 8300000, guid: c778df8e756cb4c1faaf3d90972b5735, type: 3}
   patrolSound2: {fileID: 8300000, guid: 7dda64d2700484dfda3b2c0283ed2a42, type: 3}
-  patrolVolume: 0.1
+  patrolVolume: 0.05
   patrolSoundMinDelay: 1
   patrolSoundMaxDelay: 2
   chaseSoundMinDelay: 3

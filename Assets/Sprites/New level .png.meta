@@ -222,7 +222,11 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      New level _0: 8286200900004884369
+      New level _1: -1314360571249582524
+      New level _2: 3622329868625632852
+      New level _3: 3440507666387570114
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
