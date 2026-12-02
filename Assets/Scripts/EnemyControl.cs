@@ -4,28 +4,26 @@ using UnityEngine;
 // PlayerAttack deals regular damage, and the level manager keeps track of kills.
 public class EnemyControl : MonoBehaviour
 {
-    //START HEALTH VARIABLES//
     private Rigidbody2D rb;
+
+    //START HEALTH VARIABLES//
     private float health = 20f; // Enemy health; four regular hits will defeat it.
     private bool isDead;
-
     //END HEALTH VARIABLES//
 
     //START CONTACT DAMAGE VARIABLES//
     [Header("Contact Damage")]
     public float touchDamage = 20f; // Health lost by the player when touching this enemy.
     public bool enableContactDamage = false; // Turn on if touching enemies should hurt the player.
-
     //END CONTACT DAMAGE VARIABLES//
 
     //START KNOCKBACK VARIABLES//
     [Header("Knockback")]
-    public float knockbackTimer = 1f; //Time enemy is knocked back and cant move after being hit by player (starts at 1 second).
-    public float KnockBackForce = 5f; //Force applied when hit by player
+    public float knockbackTimer = 1f; // Time enemy cannot move during knockback (starts at 1 second).
+    public float KnockBackForce = 5f; // Force applied when hit by player.
     private bool isKnockedback;
-    private float knockbackDirectionX; // Direction enemy is pushed when hit by player X
-    private float knockbackDirectionY; // Direction enemy is pushed when hit by player Y
-
+    private float knockbackDirectionX; // Horizontal direction enemy is pushed when hit by player.
+    private float knockbackDirectionY; // Vertical direction enemy is pushed when hit by player.
     //END KNOCKBACKVARIABLES//
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -70,7 +68,9 @@ public class EnemyControl : MonoBehaviour
 
         // Disable collisions and play the existing death particles.
         // Stop the enemy from hitting anything while it is being removed.
-        foreach (Collider2D enemyCollider in GetComponentsInChildren<Collider2D>(true)) enemyCollider.enabled = false;
+        foreach (Collider2D enemyCollider in GetComponentsInChildren<Collider2D>(true))
+            enemyCollider.enabled = false;
+
         // If no death effect is attached, just remove the enemy.
         EnemyDeathEffect deathEffect = GetComponent<EnemyDeathEffect>();
         if (deathEffect != null)
@@ -88,43 +88,34 @@ public class EnemyControl : MonoBehaviour
         // PlayerAttack handles the actual damage from a regular attack.
         if (otherCollider.CompareTag("PlayerHitbox"))
         {
-<<<<<<< Updated upstream
-            if (transform.position.x > other.transform.position.x)
-                KnockbackDirectionX = 1f;
-            else
-                KnockbackDirectionX = -1f;
-            if (transform.position.y > other.transform.position.y)
-                KnockbackDirectionY = 1f;
-            else
-                KnockbackDirectionY = -1f;
-            PushBackEnemy(KnockbackDirectionX, KnockbackDirectionY);
-        }
-        if (other.CompareTag("PlayerEnv"))
-        {
-            PlayerController player = other.GetComponent<PlayerController>();
-            if (transform.position.y < other.transform.position.y && !player.GetIsDashing())
-            {
-                player.PushBackPlayer(Mathf.Sign(player.transform.position.y - transform.position.y));
-                Destroy(gameObject);
-            }
-=======
             // Choose a direction away from the hitbox on each axis.
             knockbackDirectionX = transform.position.x > otherCollider.transform.position.x ? 1f : -1f;
             knockbackDirectionY = transform.position.y > otherCollider.transform.position.y ? 1f : -1f;
             PushBackEnemy(knockbackDirectionX, knockbackDirectionY);
             return;
->>>>>>> Stashed changes
         }
 
-        // Ignore objects that are not the player.
-        if (!otherCollider.CompareTag("Player")) return;
+        // PlayerEnv is the collider used by the partner's stomp mechanic.
+        // Also accept the original Player tag for existing player contact checks.
+        bool isPlayerEnv = otherCollider.tag == "PlayerEnv";
+        if (!isPlayerEnv && !otherCollider.CompareTag("Player")) return;
 
+        // Find the controller even if the collider is on a child of the player.
         PlayerController player = otherCollider.GetComponentInParent<PlayerController>();
         if (player == null || player.IsDead) return;
 
         // Dashes and ground pounds eliminate the enemy in one hit.
         if (player.IsDashAttacking || player.IsGroundPounding)
         {
+            Die();
+            return;
+        }
+
+        // Preserve the partner's stomp: bounce the player when touching from above.
+        // Use Die instead of Destroy so stomps count towards the level and play death effects.
+        if (isPlayerEnv && transform.position.y < otherCollider.transform.position.y && !player.GetIsDashing())
+        {
+            player.PushBackPlayer(Mathf.Sign(player.transform.position.y - transform.position.y));
             Die();
             return;
         }
