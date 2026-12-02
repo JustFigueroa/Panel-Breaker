@@ -1864,26 +1864,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 8241785347876339942, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
-      propertyPath: chaseVolume
-      value: 0.05
-      objectReference: {fileID: 0}
-    - target: {fileID: 8241785347876339942, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
-      propertyPath: deathVolume
-      value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 8241785347876339942, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
-      propertyPath: attackVolume
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8241785347876339942, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
-      propertyPath: patrolVolume
-      value: 0.05
-      objectReference: {fileID: 0}
-    - target: {fileID: 8241785347876339942, guid: 288f28e4ac3a040df829a4db1fdad214, type: 3}
-      propertyPath: scatterVolume
-      value: 0.05
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
