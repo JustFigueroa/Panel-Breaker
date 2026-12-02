@@ -7,6 +7,8 @@ public class EnemyAI : MonoBehaviour
     private EnemyControl enemyControl;
     private SpriteRenderer spriteRenderer;
     private Transform player;
+    private EnemyAudio enemyAudio;
+
 
     // patrol variables
     public float patrolSpeed = 2f;
@@ -28,12 +30,14 @@ public class EnemyAI : MonoBehaviour
     public float scatterSpeed = 1f;
     private bool isScattering = false;
     public float scatterHeight = 0f;
+    public float maxScatterHeight = 0f;
 
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
         enemyControl = GetComponent<EnemyControl>();
         spriteRenderer = GetComponent<SpriteRenderer>();
+        enemyAudio = GetComponent<EnemyAudio>();
 
         startingX = transform.position.x;
 
@@ -88,14 +92,16 @@ public class EnemyAI : MonoBehaviour
 
     void Update()
     {
-        if (player.transform.position.y > transform.position.y + scatterHeight)
+        if (player.transform.position.y > transform.position.y + scatterHeight && player.transform.position.y < transform.position.y + maxScatterHeight)
             {
                 scatter();
             }
+
         else isScattering = false;
     }
     void Patrol()
     {
+        enemyAudio.TryPlayPatrolSound();
         // check patrol boundaries
         if (transform.position.x >= startingX + patrolDistance)
         {
@@ -152,6 +158,7 @@ public class EnemyAI : MonoBehaviour
 
     void ChasePlayer()
     {
+        enemyAudio.TryPlayChaseSound();
         if (!isScattering)
         {
                 
@@ -185,8 +192,7 @@ public class EnemyAI : MonoBehaviour
             return;
         }
 
-        PlayerController playerController =
-            player.GetComponent<PlayerController>();
+        PlayerController playerController = player.GetComponent<PlayerController>();
 
         // damage the player
         if (playerController != null && playerController.enabled)
@@ -194,6 +200,7 @@ public class EnemyAI : MonoBehaviour
             playerController.TakeDamage(attackDamage);
             playerController.PushBackPlayer(playerController.transform.position.x -transform.position.x, playerController.transform.position.y - transform.position.y);
             StartCoroutine(AttackFlash()); // DELETE THIS AFTER ANIMATION
+            enemyAudio.PlayAttackSound();
 
             attackTimer = attackCooldown;
 
@@ -233,6 +240,7 @@ public class EnemyAI : MonoBehaviour
     }
     void scatter()
     {
+    enemyAudio.PlayScatterSound();
     isScattering = true;
     float directionX = transform.position.x - player.position.x;
 

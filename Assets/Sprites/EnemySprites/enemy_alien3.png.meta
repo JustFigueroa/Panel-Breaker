@@ -347,7 +347,16 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      enemy_alien3_0: 3440603017743182316
+      enemy_alien3_1: -2238374867403527864
+      enemy_alien3_2: 3692557718076296621
+      enemy_alien3_3: -6097636272300851599
+      enemy_alien3_4: -1998809306535619285
+      enemy_alien3_5: 4072218244563051266
+      enemy_alien3_6: 1829157722394498923
+      enemy_alien3_7: 7841207808435544019
+      enemy_alien3_8: -5099702834054747038
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

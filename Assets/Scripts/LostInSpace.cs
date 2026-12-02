@@ -12,9 +12,13 @@ public class LostInSpace : MonoBehaviour
      float time = 0f;
      float progress;
      bool zooming = false;
+     public AudioClip openBook;
+     public AudioClip hoverOver;
+     AudioSource audioSource;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        audioSource = GetComponent<AudioSource>();;
         anim = GetComponent<Animator>();
     }
 
@@ -37,6 +41,7 @@ public class LostInSpace : MonoBehaviour
     void OnMouseEnter()
     {
         anim.SetBool("Highlighted", true);
+
     }
     void OnMouseExit()
     {
@@ -47,6 +52,7 @@ public class LostInSpace : MonoBehaviour
     void OnMouseUpAsButton()
     {
         anim.SetBool("Selected", true);
+        audioSource.PlayOneShot(openBook);
         startPosition = cam.transform.position;
         endPosition = new Vector3(transform.position.x, transform.position.y, transform.position.z);
         startZoom = cam.orthographicSize;

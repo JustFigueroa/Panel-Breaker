@@ -172,7 +172,9 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Alien and hazard_0: -8805742732114782646
+      Alien and hazard_1: 3891328320403735363
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

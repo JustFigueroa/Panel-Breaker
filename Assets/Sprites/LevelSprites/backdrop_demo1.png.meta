@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 2bf12387b690047eb9bc33eb9d637aa2
+guid: 553e1fb25f078c144a437bdfc9eb789d
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 4466468851715550486
-    second: Level 1_0
+      213: -5931616503646043412
+    second: backdrop_demo1_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,13 +113,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Level 1_0
+      name: backdrop_demo1_0
       rect:
         serializedVersion: 2
-        x: 1
-        y: 24
-        width: 2376
-        height: 3747
+        x: 0
+        y: 0
+        width: 1254
+        height: 1254
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 61d2ada91c51cfd30800000000000000
-      internalID: 4466468851715550486
+      spriteID: ce2455c873aaeada0800000000000000
+      internalID: -5931616503646043412
       vertices: []
       indices: 
       edges: []

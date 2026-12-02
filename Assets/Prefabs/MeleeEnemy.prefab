@@ -14,6 +14,8 @@ GameObject:
   - component: {fileID: 4691251561583752801}
   - component: {fileID: 4150617481006984397}
   - component: {fileID: 4440527996325938243}
+  - component: {fileID: 8199359361873586101}
+  - component: {fileID: 8241785347876339942}
   m_Layer: 0
   m_Name: MeleeEnemy
   m_TagString: Enemy
@@ -191,6 +193,136 @@ MonoBehaviour:
   attackDamage: 10
   attackCooldown: 1.5
   scatterSpeed: 3
+  scatterHeight: 5
+  maxScatterHeight: 10
+--- !u!82 &8199359361873586101
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1596051035909580723}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 0.279
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!114 &8241785347876339942
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1596051035909580723}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88a2cfe81153f46b68dac130047d0d68, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  audioSource: {fileID: 8199359361873586101}
+  hitSound1: {fileID: 8300000, guid: cb5b3761811d249cf92172e359b4c141, type: 3}
+  hitSound2: {fileID: 0}
+  deathSound1: {fileID: 0}
+  deathSound2: {fileID: 0}
+  knockbackSound1: {fileID: 0}
+  knockbackSound2: {fileID: 0}
+  attackSound1: {fileID: 8300000, guid: cb5b3761811d249cf92172e359b4c141, type: 3}
+  attackSound2: {fileID: 0}
+  chaseSound1: {fileID: 8300000, guid: 01f34f03422b54091b2e0b00f0a0ec1e, type: 3}
+  chaseSound2: {fileID: 8300000, guid: 59d6e5835c04e44fda9a6b902d364f5c, type: 3}
+  scatterSound1: {fileID: 8300000, guid: 21f24fdfc2b43453dbcae89e6d97cb77, type: 3}
+  scatterSound2: {fileID: 8300000, guid: 23ecb6484daaa48e98acc39aea4621fd, type: 3}
+  patrolSound1: {fileID: 8300000, guid: c7208cbd36cb740fb9016548e3a3478d, type: 3}
+  patrolSound2: {fileID: 8300000, guid: 65907846316f14aaaa34645601d4550b, type: 3}
+  patrolSoundMinDelay: 3
+  patrolSoundMaxDelay: 7
+  chaseSoundMinDelay: 4
+  chaseSoundMaxDelay: 8
 --- !u!1 &8855278020618623780
 GameObject:
   m_ObjectHideFlags: 0

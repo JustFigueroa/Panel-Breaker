@@ -12,10 +12,14 @@ public class EnemyControl : MonoBehaviour
     public float KnockBackForce = 5f; //Force applied when hit by hazard / enemy
     private bool isKnockedback;
     //END KNOCKBACKVARIABLES//
+    private EnemyAudio enemyAudio;
+
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        enemyAudio = GetComponent<EnemyAudio>();
         rb = GetComponent<Rigidbody2D>();
     }
 
@@ -37,9 +41,9 @@ public class EnemyControl : MonoBehaviour
     {
         health -= 5f;
         if (health <= 0)
-        {
-            Destroy(gameObject);
-        }
+            {
+        enemyAudio.PlayDeathSound();
+        Destroy(gameObject);        }
     }
 
     void OnTriggerEnter2D(Collider2D other)
@@ -55,10 +59,12 @@ public class EnemyControl : MonoBehaviour
             else
                 KnockbackDirectionY = -1f;
             PushBackEnemy(KnockbackDirectionX, KnockbackDirectionY);
+            enemyAudio.PlayKnockbackSound();
         }
+
         if (other.CompareTag("PlayerEnv"))
         {
-            PlayerController player = other.GetComponent<PlayerController>();
+            PlayerController player = other.GetComponentInParent<PlayerController>();
             if (transform.position.y < other.transform.position.y && !player.GetIsDashing())
             {
                 player.PushBackPlayer(Mathf.Sign(player.transform.position.y - transform.position.y));
@@ -80,5 +86,5 @@ public class EnemyControl : MonoBehaviour
         rb.linearVelocity = new Vector2(KnockbackDirectionX * KnockBackForce, KnockbackDirectionY * KnockBackForce);
         knockbackTimer = 0.5f;
     }
-    
+
 }

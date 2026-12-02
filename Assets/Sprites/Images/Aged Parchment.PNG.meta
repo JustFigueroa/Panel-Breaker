@@ -147,7 +147,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Aged Parchment_0: -6215362011475779145
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

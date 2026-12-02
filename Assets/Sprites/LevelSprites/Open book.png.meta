@@ -1,16 +1,22 @@
 fileFormatVersion: 2
-guid: 3f8e153fac48548d1a19c6558a5042f4
+guid: 8017930d5390c4a1bbd9106df14fcfbf
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 3883944422090308665
-    second: Onclick_0
+      213: -8983748607577912317
+    second: Open book_0
   - first:
-      213: 6836175426269137932
-    second: Onclick_1
+      213: -610110464875595941
+    second: Open book_1
   - first:
-      213: -8755376548801101111
-    second: Onclick_2
+      213: -6555950889580491585
+    second: Open book_2
+  - first:
+      213: 5301166185840970123
+    second: Open book_3
+  - first:
+      213: -4629180857018224367
+    second: Open book_4
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -119,13 +125,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Onclick_0
+      name: Open book_0
       rect:
         serializedVersion: 2
-        x: 736
-        y: 2252
-        width: 1168
-        height: 1652
+        x: 456
+        y: 3783
+        width: 566
+        height: 799
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -134,20 +140,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 93c7d06bfda86e530800000000000000
-      internalID: 3883944422090308665
+      spriteID: 30c88e54d30535380800000000000000
+      internalID: -8983748607577912317
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Onclick_1
+      name: Open book_1
       rect:
         serializedVersion: 2
-        x: 2151
-        y: 2302
-        width: 1167
-        height: 1652
+        x: 1129
+        y: 3778
+        width: 561
+        height: 799
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -156,20 +162,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c0cc601a459fede50800000000000000
-      internalID: 6836175426269137932
+      spriteID: b577753c3c37887f0800000000000000
+      internalID: -610110464875595941
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Onclick_2
+      name: Open book_2
       rect:
         serializedVersion: 2
-        x: 578
-        y: 369
-        width: 1166
-        height: 1650
+        x: 1829
+        y: 3765
+        width: 557
+        height: 825
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -178,8 +184,52 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 9c2cce5ba67ae7680800000000000000
-      internalID: -8755376548801101111
+      spriteID: fbc06ad96659405a0800000000000000
+      internalID: -6555950889580491585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Open book_3
+      rect:
+        serializedVersion: 2
+        x: 698
+        y: 2672
+        width: 1113
+        height: 797
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b890d5a2f86819940800000000000000
+      internalID: 5301166185840970123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Open book_4
+      rect:
+        serializedVersion: 2
+        x: 2139
+        y: 2639
+        width: 607
+        height: 797
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 111f3687988d1cfb0800000000000000
+      internalID: -4629180857018224367
       vertices: []
       indices: 
       edges: []

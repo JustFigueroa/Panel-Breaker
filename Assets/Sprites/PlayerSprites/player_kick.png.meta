@@ -197,7 +197,10 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      player_kick_0: -8667083633493801604
+      player_kick_1: -475857710674647040
+      player_kick_2: 3527506757860325100
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

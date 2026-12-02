@@ -647,7 +647,28 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      mysterious_smog_0: 4322980622586141827
+      mysterious_smog_1: -8228575750969688743
+      mysterious_smog_10: -5743032842247044329
+      mysterious_smog_11: 8035050380291435770
+      mysterious_smog_12: 3614574971850101505
+      mysterious_smog_13: 1904101697061931007
+      mysterious_smog_14: -2325627636596256947
+      mysterious_smog_15: 1321171478886909672
+      mysterious_smog_16: 3653628413342427887
+      mysterious_smog_17: -8771129669308294154
+      mysterious_smog_18: 2256502107075872002
+      mysterious_smog_19: 1819150392202614755
+      mysterious_smog_2: 5444323804914275809
+      mysterious_smog_20: -725520053583288367
+      mysterious_smog_3: 8935161954819120384
+      mysterious_smog_4: 5084451495367590770
+      mysterious_smog_5: 1131032231628343274
+      mysterious_smog_6: -5434546111542068754
+      mysterious_smog_7: 5544025075525938481
+      mysterious_smog_8: 4865300157816009519
+      mysterious_smog_9: -2519361080721612873
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
